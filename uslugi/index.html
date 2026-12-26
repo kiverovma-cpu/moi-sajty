@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1340">
+<meta name="description" content="Плейсы в Roblox, сайты, веб-приложения и Telegram-боты на заказ. Заявка за минуту, оплата на FunPay.">
+<title>Код и плейсы — сайты, боты и плейсы в Roblox на заказ</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1340'/%3E%3Cpath d='M16 6l10 5v10l-10 5-10-5V11z' fill='%23ffcc33'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
+<script>
+  document.documentElement.classList.add('js', 'loading');
+  setTimeout(function () { document.documentElement.classList.remove('loading'); }, 2000);
+</script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="loader" aria-hidden="true"><i></i><i></i><i></i></div>
+<a class="skip" href="#main">К содержимому</a>
+
+<header class="top" id="top">
+  <div class="progress" aria-hidden="true"></div>
+  <div class="wrap bar">
+    <a class="logo" href="#top"><span class="cube" aria-hidden="true"></span>Код и плейсы</a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Открыть меню"><span></span><span></span></button>
+    <nav id="nav" aria-label="Основное меню">
+      <div class="drop">
+        <button type="button" class="drop-btn" aria-expanded="false" aria-controls="drop-list">Услуги</button>
+        <div class="drop-list" id="drop-list">
+          <button type="button" data-open="roblox">Плейсы в Roblox<small>договорная цена</small></button>
+          <button type="button" data-open="site">Сайты и приложения<small>от 10 $</small></button>
+          <button type="button" data-open="bot">Боты и скрипты<small>от 10 $</small></button>
+        </div>
+      </div>
+      <a href="#steps">Как заказать</a>
+      <a href="#faq">Вопросы</a>
+      <a class="btn sun small" href="#order">Собрать заявку</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="sky" aria-hidden="true"><span></span><span></span><div class="floor"></div></div>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1><span>Делаем сайты,</span> <span>ботов и плейсы</span> <span>в Roblox</span></h1>
+        <p class="lead">Расскажите, что нужно. Сначала договоримся о функциях, сроке и цене, потом вы оплачиваете заказ на FunPay.</p>
+        <div class="cta">
+          <a class="btn sun" href="#order">Собрать заявку</a>
+          <a class="btn ghost" href="#services">Посмотреть цены</a>
+        </div>
+      </div>
+
+      <div class="stage" data-scene="roblox">
+        <div class="tilt">
+          <div class="scene" data-for="roblox">
+            <svg id="iso" viewBox="-215 -115 430 345" role="img" aria-label="Игровой остров из блоков: пример плейса"></svg>
+          </div>
+          <div class="scene" data-for="site">
+            <div class="window" role="img" aria-label="Макет страницы сайта">
+              <div class="chrome"><i></i><i></i><i></i><b>ваш-сайт</b></div>
+              <div class="page">
+                <div class="blk nav"></div>
+                <div class="blk head"></div><div class="blk head short"></div>
+                <div class="blk button"></div>
+                <div class="blk pic"></div>
+                <div class="trio"><div class="blk"></div><div class="blk"></div><div class="blk"></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="scene" data-for="bot">
+            <div class="phone" role="img" aria-label="Пример диалога с Telegram-ботом">
+              <div class="phone-head"><span class="cube"></span>Ваш бот</div>
+              <p class="msg out">/start</p>
+              <p class="msg">Привет! Что вас интересует?</p>
+              <div class="keys"><span>Каталог</span><span>Мой заказ</span></div>
+              <p class="msg out">Каталог</p>
+              <p class="msg typing"><i></i><i></i><i></i></p>
+            </div>
+          </div>
+        </div>
+        <div class="tabs" role="group" aria-label="Что показать">
+          <span class="glider" aria-hidden="true"></span>
+          <button type="button" data-service="roblox" aria-pressed="true">Плейс</button>
+          <button type="button" data-service="site" aria-pressed="false">Сайт</button>
+          <button type="button" data-service="bot" aria-pressed="false">Бот</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="order" id="order">
+    <div class="wrap">
+      <div class="title reveal">
+        <h2>Соберите заявку за минуту</h2>
+        <p>Отметьте нужное, и сообщение для чата лота напишется само.</p>
+      </div>
+      <form class="builder reveal" id="builder" novalidate>
+        <div class="controls">
+          <fieldset>
+            <legend>Что делаем</legend>
+            <div class="choices" id="services-choice"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Что должно быть внутри</legend>
+            <div class="choices" id="features"></div>
+          </fieldset>
+          <label class="field" for="idea">Ваша идея в двух словах</label>
+          <textarea id="idea" maxlength="300" aria-describedby="count"></textarea>
+          <div class="under">
+            <span id="hint"></span>
+            <span id="count">0 / 300</span>
+          </div>
+        </div>
+        <div class="preview">
+          <p class="preview-title">Ваше сообщение</p>
+          <div class="bubble" id="message" aria-live="polite"></div>
+          <div class="actions">
+            <button type="button" class="btn sun" id="copy" data-state="idle">
+              <span class="icon" aria-hidden="true"></span><span class="label">Скопировать заявку</span>
+            </button>
+            <a class="btn ghost" id="lot" target="_blank" rel="noopener">Открыть лот на FunPay</a>
+          </div>
+          <p class="status" id="status" role="status">Скопируйте заявку и отправьте её в чат лота.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="wrap">
+      <div class="title reveal">
+        <h2>Услуги и цены</h2>
+        <p>Точную сумму называем после того, как обсудим задачу.</p>
+      </div>
+      <div class="bento">
+        <article class="card big reveal">
+          <div class="art blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <h3>Плейсы в Roblox</h3>
+          <p>Обби, тайкун, симулятор и другое. Скрипты на Luau, меню и магазин, сохранение прогресса.</p>
+          <div class="foot"><strong>Договорная</strong><button type="button" class="btn line" data-open="roblox">Подробнее</button></div>
+        </article>
+        <article class="card blue reveal">
+          <div class="art layout" aria-hidden="true"><i></i><i></i><i></i></div>
+          <h3>Сайты и веб-приложения</h3>
+          <p>От лендинга до личного кабинета с админ-панелью.</p>
+          <div class="foot"><strong>от 10 $</strong><button type="button" class="btn line" data-open="site">Подробнее</button></div>
+        </article>
+        <article class="card sunny reveal">
+          <div class="art code" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <h3>Боты и скрипты</h3>
+          <p>Telegram-боты, программы на Python, подключение API и нейросетей.</p>
+          <div class="foot"><strong>от 10 $</strong><button type="button" class="btn line" data-open="bot">Подробнее</button></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="steps" id="steps">
+    <div class="wrap">
+      <div class="title reveal"><h2>Как заказать</h2></div>
+      <ol class="timeline">
+        <li class="reveal"><h3>Напишите нам</h3><p>В чат лота: что нужно сделать.</p></li>
+        <li class="reveal"><h3>Согласуем</h3><p>Функции, срок и цену.</p></li>
+        <li class="reveal"><h3>Делаем</h3><p>И показываем результат.</p></li>
+        <li class="reveal"><h3>Принимаете</h3><p>Проверяете и подтверждаете заказ.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <div class="wrap faq-grid">
+      <div class="title reveal"><h2>Вопросы до заказа</h2></div>
+      <div class="list reveal">
+        <details>
+          <summary>Когда платить?</summary>
+          <div><p>Только после того, как вы написали в чат лота и мы договорились. По правилам оформления FunPay продавец получает деньги, когда вы подтвердите выполнение заказа.</p></div>
+        </details>
+        <details>
+          <summary>Что я получу?</summary>
+          <div><p>За сайт, программу или бота: исходный код и инструкцию по запуску. Плейс в Roblox сначала показываем, потом вы его принимаете.</p></div>
+        </details>
+        <details>
+          <summary>Что оплачивается отдельно?</summary>
+          <div><p>Сервер, домен и платные сторонние сервисы, если они нужны вашему проекту.</p></div>
+        </details>
+        <details>
+          <summary>За что вы не берётесь?</summary>
+          <div><p>За ботов для спама, накрутки и взлома, а также за игры на реальные деньги.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap reveal">
+      <h2>Есть идея? Опишите её в двух словах</h2>
+      <a class="btn sun" href="#order">Собрать заявку</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="logo"><span class="cube" aria-hidden="true"></span>Код и плейсы</span>
+    <span>Оплата и переписка по заказам только на FunPay.</span>
+  </div>
+</footer>
+
+<dialog id="modal" aria-labelledby="modal-title">
+  <button type="button" class="close" aria-label="Закрыть">×</button>
+  <h2 id="modal-title"></h2>
+  <p class="modal-price"></p>
+  <ul></ul>
+  <div class="actions">
+    <button type="button" class="btn sun" id="modal-order">Добавить в заявку</button>
+    <a class="btn line" id="modal-lot" target="_blank" rel="noopener">Открыть лот на FunPay</a>
+  </div>
+</dialog>
+</body>
+</html>

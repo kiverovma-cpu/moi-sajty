@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Мої сайти</title>
+<meta name="description" content="П'ять сайтів на одній сторінці: 3D-банка холодної кави, острів-банк, 3D-кав'ярня, кафе і сторінка послуг.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@font-face{font-family:Montserrat;font-weight:500;font-display:swap;src:url(fonts/montserrat-medium.woff) format("woff")}
+@font-face{font-family:Montserrat;font-weight:900;font-display:swap;src:url(fonts/montserrat-black.woff) format("woff")}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121114);--ink:light-dark(#17131a,#f7f3ec);--pad:clamp(16px,4vw,64px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{background:var(--bg);color:var(--ink);font:500 17px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip;padding:clamp(24px,5vw,72px) var(--pad)}
+h1{font-weight:900;font-size:clamp(52px,12.4vw,190px);line-height:.92;letter-spacing:-.065em}
+.top{display:grid;grid-template-columns:1fr auto;align-items:end;gap:20px 48px;margin-bottom:clamp(26px,4vw,56px)}.top p{max-width:26ch;padding-bottom:.6em}
+main{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(30px,4vw,60px) clamp(16px,2.4vw,36px)}
+.s{grid-column:span 3;display:block;color:inherit;text-decoration:none;border-radius:18px}.s.big{grid-column:span 6}
+.s i{display:block;perspective:1300px}
+.s img{display:block;width:100%;aspect-ratio:1200/630;object-fit:cover;object-position:50% 0;border-radius:18px;transform:rotateX(var(--x,0deg)) rotateY(var(--y,0deg));transition:transform .35s cubic-bezier(.2,.8,.3,1),box-shadow .35s;box-shadow:0 1px 0 #0002,0 14px 34px -18px #0006}.s.big img{aspect-ratio:1200/560}
+a.s:hover img{box-shadow:0 1px 0 #0002,0 34px 60px -26px #000a}
+h2{font-weight:900;font-size:clamp(25px,2.6vw,40px);line-height:1.08;letter-spacing:-.04em;margin:18px 0 6px}
+.s p{max-width:58ch}.go{font-weight:900;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px;display:inline-block;margin-top:9px}
+footer{margin-top:clamp(40px,6vw,90px);max-width:72ch;font-size:15px}
+:focus-visible{outline:4px solid currentColor;outline-offset:6px}
+#view{position:fixed;inset:0;z-index:9;display:grid;grid-template-rows:auto 1fr;background:#17131a;color:#f7f3ec}#view[hidden]{display:none}
+#view div{display:flex;align-items:center;gap:18px;padding:6px 14px}#view button{font:inherit;font-weight:900;color:#17131a;background:#f7f3ec;border:0;border-radius:99px;min-height:44px;padding:0 20px;cursor:pointer}#view iframe{width:100%;height:100%;border:0;background:#fff}
+@media(max-width:760px){.top{grid-template-columns:1fr}.top p{max-width:none;padding:0}.s,.s.big{grid-column:1/-1}.s.big img{aspect-ratio:1200/630}}
+@media(prefers-reduced-motion:reduce){.s img{transition:none;transform:none}}
+</style>
+</head>
+<body>
+<header class="top"><h1>Мої сайти</h1><p>П'ять сайтів, грудень 2026. Натисніть на картинку, і сайт відкриється просто тут.</p></header>
+<main>
+<a class="s big" href="#grim"><i><img src="img/grim.jpg" alt="П'ять бляшанок холодної кави ГРІМ"></i><h2>ГРІМ</h2><p>Холодна кава в бляшанці, живе 3D. Банку можна крутити в усі боки й відкрити, є шість смаків і кошик, який рахує суму.</p><span class="go">Відкрити сайт</span></a>
+<a class="s" href="#skarb"><i><img src="img/skarb.jpg" alt="Острів-банк у стилі гравюри"></i><h2>Скарб</h2><p>Банк на летючому острові. Гравюра оживає під курсором, змінюються пори року, день і ніч.</p><span class="go">Відкрити сайт</span></a>
+<a class="s" href="#vanilla-coffee-3d"><i><img src="img/vc3.jpg" alt="Напої Vanilla coffee у 3D"></i><h2>Vanilla coffee 3D</h2><p>Концепт для справжньої кав'ярні у Славутичі. Можна зібрати каву, підписати стакан, побачити ціну й розібрати напій на шари.</p><span class="go">Відкрити сайт</span></a>
+<a class="s" href="#teplytsia"><i><img src="img/teplytsia.jpg" alt="Сайт кафе Теплиця"></i><h2>Кафе «Теплиця»</h2><p>Меню за розділами, ціни та години роботи.</p><span class="go">Відкрити сайт</span></a>
+<a class="s" href="#uslugi"><i><img src="img/uslugi.jpg" alt="Сайт послуг Код и плейсы"></i><h2>«Код и плейсы»</h2><p>Сторінка послуг: сайти, боти й плейси в Roblox. Відмічаєш потрібне, і заявка пишеться сама. Російською.</p><span class="go">Відкрити сайт</span></a>
+</main>
+<footer>Назви й ціни вигадані. Винятки: Vanilla coffee, це концепт, а не офіційний сайт кав'ярні, і «Код и плейсы», це справжні послуги.</footer>
+<div id="view" hidden role="dialog" aria-modal="true" aria-labelledby="name"><div><button id="back">Усі сайти</button><b id="name"></b></div></div>
+<script>
+{
+  const NAMES = { grim: 'ГРІМ', skarb: 'Скарб', teplytsia: 'Кафе «Теплиця»', 'vanilla-coffee-3d': 'Vanilla coffee 3D, концепт', uslugi: 'Код и плейсы' }, view = document.getElementById('view'), root = document.documentElement; let y = 0, from = null;
+  const show = () => { // адреса після # каже, який сайт відкрити: #grim, #skarb...
+    const key = location.hash.slice(1), name = NAMES[key]; view.querySelector('iframe')?.remove(); view.hidden = !name; root.style.overflow = name ? 'hidden' : '';
+    if (name) { const f = document.createElement('iframe'); f.src = key + '/index.html'; f.title = name; f.allow = 'fullscreen; clipboard-write'; view.append(f); document.getElementById('name').textContent = name; document.getElementById('back').focus(); } else { scrollTo({ top: y, behavior: 'instant' }); from?.focus({ preventScroll: true }); }
+  };
+  const close = () => { location.hash = ''; };
+  document.querySelectorAll('a.s').forEach(a => { a.onclick = () => { y = scrollY; from = a; }; if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { a.onpointermove = e => { if (e.pointerType !== 'mouse') return; const r = a.firstElementChild.getBoundingClientRect(), s = a.style; s.setProperty('--y', ((e.clientX - r.left) / r.width - .5) * 9 + 'deg'); s.setProperty('--x', (.5 - Math.min(1, (e.clientY - r.top) / r.height)) * 7 + 'deg'); }; a.onpointerleave = () => a.removeAttribute('style'); } });
+  document.getElementById('back').onclick = close; addEventListener('keydown', e => { if (e.key === 'Escape' && !view.hidden) close(); }); addEventListener('hashchange', show); show();
+}
+</script>
+</body>
+</html>

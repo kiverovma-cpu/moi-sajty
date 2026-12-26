@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кафе «Теплиця»: сніданки весь день</title>
+<meta name="description" content="Приклад сайту для кафе: меню, години роботи, адреса.">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{--leaf:#17573a;--glass:#cfe9df;--pane:#e6f4ee;--tomato:#d93a22;--yolk:#ffc62e;--ink:#10291d}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:400 17px/1.5 Rubik,system-ui,sans-serif;color:var(--ink);background:#fff}
+h1,h2{font-weight:800;line-height:1;letter-spacing:-.03em;color:var(--leaf)}
+h1{font-size:clamp(44px,8vw,88px)}
+h2{font-size:clamp(34px,5vw,54px)}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--tomato);outline-offset:3px}
+.demo{background:var(--ink);color:#fff;text-align:center;font-size:14px;padding:8px 16px}
+.wrap{max-width:1100px;margin:auto;padding-inline:20px}
+.hero{background:var(--glass) repeating-linear-gradient(90deg,#fff 0 6px,transparent 6px calc(100%/6));position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(#fff,#fff) 0 46%/100% 6px no-repeat;z-index:0}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;padding-block:48px}
+.card{background:#fff;padding:clamp(24px,4vw,44px);border-radius:0 44px 0 44px}
+.card p{font-size:19px;margin:18px 0 24px;max-width:32ch}
+.status{display:inline-flex;align-items:center;gap:10px;font-weight:500;margin-bottom:16px}
+.status::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--tomato)}
+.status.on::before{background:#2fa866}
+.btn{display:inline-block;background:var(--tomato);color:#fff;font-weight:500;text-decoration:none;border-radius:0 18px 0 18px;padding:16px 26px}
+.btn:hover{background:#b92d18}
+.plate{width:100%;max-width:500px;justify-self:center;filter:drop-shadow(0 18px 24px #17573a40)}
+.menu{padding-block:72px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 12px}
+.tabs button{font:500 17px Rubik,sans-serif;color:var(--leaf);background:var(--pane);border:0;border-radius:0 14px 0 14px;padding:12px 20px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--leaf);color:#fff}
+.dishes{display:grid;grid-template-columns:1fr 1fr;column-gap:56px}
+.dish{display:grid;grid-template-columns:1fr auto;gap:2px 20px;padding:20px 0;border-bottom:2px solid var(--pane)}
+.dish b{font-size:20px;font-weight:500}
+.dish i{font-style:normal;font-weight:800;font-size:20px;color:var(--tomato)}
+.dish span{grid-column:1;color:#466054}
+.visit{background:var(--leaf);color:#fff}
+.visit h2{color:#fff}
+.visit .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:40px;padding-block:64px}
+.visit p{margin-top:18px;font-size:19px}
+iframe{background:#dfe6e2;width:100%;min-height:340px;border:0;border-radius:0 44px 0 44px}
+@media(max-width:800px){.hero{background-image:repeating-linear-gradient(90deg,#fff 0 5px,transparent 5px calc(100%/3))}.hero .wrap{grid-template-columns:1fr;padding-block:24px 36px}.plate{max-width:320px;order:-1}.dishes,.visit .wrap{grid-template-columns:1fr}.menu{padding-block:52px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo">Приклад сайту. Назва, ціни й контакти вигадані.</div>
+<main>
+<section class="hero"><div class="wrap">
+  <div class="card">
+    <div class="status" id="status"></div>
+    <h1>Сніданки до вечора</h1>
+    <p>Кафе «Теплиця». Яйця, тости, зелень і добра кава, коли б ви не прокинулися.</p>
+    <a class="btn" href="#menu">Подивитися меню</a>
+  </div>
+  <svg class="plate" viewBox="0 0 400 400" role="img" aria-label="Тарілка зі сніданком: яєчня, помідори, зелень і тост">
+    <circle cx="200" cy="200" r="190" fill="#fff"/><circle cx="200" cy="200" r="148" fill="#f3f8f5"/>
+    <path fill="#c98742" d="M226 96c30-22 92 8 96 52 3 30-22 44-24 74-2 20-66 14-84-10-20-26-20-94 12-116Z"/><path fill="#f0c27e" d="M233 108c24-16 74 8 77 42 2 24-20 38-22 62-1 14-50 10-64-10-16-22-14-80 9-94Z"/>
+    <path fill="#fff" stroke="#e4ece8" stroke-width="3" d="M96 176c-22-46 24-88 66-70 34-18 84 10 72 54 24 34-8 78-48 68-34 24-88 0-90-52Z"/><circle cx="164" cy="166" r="33" fill="#ffc62e"/><circle cx="153" cy="155" r="8" fill="#ffe18a"/>
+    <g fill="#2f8a55"><path d="M112 262c10-34 46-34 60-10-14 24-46 28-60 10Z"/><path d="M130 296c2-32 36-42 56-24-6 28-36 40-56 24Z"/><path d="M98 246c-6-26 14-40 34-34 4 20-14 38-34 34Z"/></g><g fill="none" stroke="#bfe3cd" stroke-width="3"><path d="M116 261c18-8 34-10 52-9M134 293c14-12 28-18 48-20"/></g>
+    <g><circle cx="232" cy="282" r="29" fill="#d93a22"/><circle cx="232" cy="282" r="21" fill="#f2664c"/><circle cx="284" cy="258" r="27" fill="#d93a22"/><circle cx="284" cy="258" r="19" fill="#f2664c"/></g>
+    <g fill="#ffd9a0"><circle cx="225" cy="277" r="3"/><circle cx="239" cy="279" r="3"/><circle cx="231" cy="291" r="3"/><circle cx="278" cy="253" r="3"/><circle cx="291" cy="256" r="3"/><circle cx="283" cy="267" r="3"/></g>
+  </svg>
+</div></section>
+<section class="wrap menu" id="menu">
+  <h2>Меню</h2>
+  <div class="tabs" id="tabs"></div>
+  <div class="dishes" id="dishes" aria-live="polite"></div>
+</section>
+<section class="visit" id="visit"><div class="wrap">
+  <div><h2>Заходьте</h2><p><b>Київ, вулиця Прикладна, 12</b><br>Перший поверх, вхід з вулиці</p><p>Щодня 8:00–21:00</p><p><b>+380 00 000-00-00</b><br>На справжньому сайті номер набирається одним дотиком.</p></div>
+  <a href="https://www.openstreetmap.org/#map=15/50.4660/30.5150" target="_blank" rel="noopener" style="display:grid;place-items:center;min-height:240px;border-radius:14px;background:#7f7f7f22;color:inherit;font-weight:700">Відкрити карту</a>
+</div></section>
+</main>
+<script>
+const menu = {
+  'Сніданки': [['Сніданок «Теплиця»', 240, 'два яйця, тост, помідори, зелень'], ['Сирники', 195, 'сметана, вишневе варення'], ['Вівсянка', 140, 'яблуко, горіхи, мед'], ['Тост з авокадо', 230, 'яйце пашот, насіння']],
+  'Обіди': [['Крем-суп з гарбуза', 150, 'вершки, гарбузове насіння'], ['Курка з овочами', 260, 'запечений перець, соус'], ['Салат з теплиці', 210, 'помідори, огірок, бринза'], ['Паста з грибами', 235, 'вершковий соус, пармезан']],
+  'Кава й чай': [['Еспресо', 55, '30 мл'], ['Капучино', 80, '250 мл'], ['Флет-вайт', 90, '180 мл'], ['Чай з м’ятою', 70, 'чайник 400 мл']],
+  'Солодке': [['Чизкейк', 160, 'ягідний соус'], ['Яблучний пиріг', 130, 'кулька морозива'], ['Круасан', 85, 'з маслом'], ['Медівник', 145, 'домашній']],
+};
+const tabs = document.getElementById('tabs'), dishes = document.getElementById('dishes');
+function show(name) {
+  tabs.innerHTML = Object.keys(menu).map(k => `<button type="button" aria-pressed="${k === name}">${k}</button>`).join('');
+  dishes.innerHTML = menu[name].map(([dish, price, what]) => `<div class="dish"><b>${dish}</b><i>${price} грн</i><span>${what}</span></div>`).join('');
+}
+tabs.addEventListener('click', e => {
+  const button = e.target.closest('button');
+  if (!button) return;
+  show(button.textContent);
+  tabs.querySelector('[aria-pressed=true]').focus();
+});
+show('Сніданки');
+const hour = +new Date().toLocaleString('en-GB', { timeZone: 'Europe/Kyiv', hour: '2-digit', hour12: false });
+const open = hour >= 8 && hour < 21, status = document.getElementById('status');
+status.textContent = open ? 'Відчинено до 21:00' : 'Зачинено, відчиняємо о 8:00';
+status.classList.toggle('on', open);
+</script>
+</body>
+</html>

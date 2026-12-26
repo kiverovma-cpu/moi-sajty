@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ГРІМ: холодна кава в банці</title>
+<meta name="claude:search" content="Демонстраційний 3D-сайт вигаданого бренду холодної кави «Грім». Банку можна крутити в усі боки, відкрити кліком, обрати один із шести смаків, погортати склад і зібрати кошик. Темна кінематографічна вітрина з дощем і блискавками.">
+<meta name="description" content="Крути банку, клікай, і вона відкриється. Приклад 3D-сайту для напою.">
+<meta property="og:type" content="website"><meta property="og:title" content="ГРІМ: банка, яку можна відкрити">
+<meta property="og:description" content="Крути банку, клікай, і вона відкриється. Приклад 3D-сайту."><meta property="og:image" content="preview.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#02060a">
+<link rel="artifact-thumbnail" href="preview.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23061a2b'/%3E%3Cpath fill='%237cc8ff' d='M20 3 7 18h8l-3 11 13-16h-8z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts.css">
+<style>
+@property --accent{syntax:"<color>";inherits:true;initial-value:#7cc8ff}
+@property --deep{syntax:"<color>";inherits:true;initial-value:#06243d}
+:root{--accent:#7cc8ff;--deep:#06243d;transition:--accent .8s,--deep .8s}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;background:#02060a}
+body{font:400 18px/1.5 "Sofia Sans",system-ui,sans-serif;color:#fff;background:linear-gradient(var(--deep),#02060a);overflow-x:hidden}
+h1,h2,.logo{font-family:"Sofia Sans Extra Condensed",Impact,sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;line-height:.86;letter-spacing:-.01em}
+h2{font-size:clamp(64px,10vw,150px)}
+button,a{font:inherit;color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+canvas{position:fixed;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1s}
+.ready canvas{opacity:1}
+.top{position:fixed;inset:0 0 auto;z-index:3;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:16px clamp(16px,3vw,44px)}
+.logo{font-size:50px;text-decoration:none}
+.top nav{display:flex;gap:28px;font-weight:600}
+.top nav a{text-decoration:none}
+.top nav a:hover{color:var(--accent)}
+.top small{justify-self:end;font-size:14px;opacity:.75}
+main{position:relative;z-index:1}
+.stage{height:100svh;display:flex;align-items:center;padding:0 clamp(20px,7vw,120px)}
+.stage>div{max-width:520px;text-shadow:0 2px 24px #0009}
+.stage p{font-size:21px;margin-top:20px;max-width:36ch}
+.stage.right{justify-content:flex-end}
+html{touch-action:pan-y pinch-zoom}
+main,.stage{pointer-events:none}
+.stage a,.stage button,#shop{pointer-events:auto}
+#hero{position:relative;user-select:none}
+#grab{position:fixed;left:0;top:0;z-index:0;touch-action:none;cursor:grab}
+#grab:active{cursor:grabbing}
+#hint{position:absolute;right:clamp(16px,3vw,44px);bottom:0;margin:0!important;max-width:20ch!important;text-align:right;font-size:18px!important;line-height:1.3;transition:opacity .6s}
+.top{transition:opacity .3s}
+.ordering .top{opacity:0;pointer-events:none}
+.popped #hint,body:not(.ready) #hint{opacity:0}
+#grab:focus-visible{outline:3px solid #fff;outline-offset:6px;border-radius:24px}
+@media(max-width:820px){#hint{display:none}}
+#hero h1{font-size:clamp(70px,16vw,230px);margin:auto;text-align:center}
+.ready #hero h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.controls{position:absolute;left:0;right:0;bottom:clamp(20px,4vh,44px);max-width:none!important;display:grid;justify-items:center;gap:10px}
+.row{display:flex;align-items:center;gap:12px}
+.btn{display:inline-block;background:var(--accent);color:#04090e;font-weight:700;font-size:19px;text-decoration:none;border:0;border-radius:99px;padding:15px 30px;cursor:pointer;text-shadow:none}
+.btn:hover{background:#fff}
+.arrow{width:52px;height:52px;border-radius:50%;border:2px solid #ffffff80;background:#0006;cursor:pointer;display:grid;place-items:center}
+.arrow:hover{background:#fff;color:#04090e}
+.arrow svg{width:20px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.dots{display:flex;gap:4px}
+.dots button{width:36px;height:36px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.dots button::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--c);transition:transform .3s;box-shadow:0 0 0 2px #0008}
+.dots button[aria-pressed=true]::before{transform:scale(1.7)}
+#name,#price{color:var(--accent)}
+#hero #pick{margin:0;max-width:none;font-weight:600;font-size:22px}
+@media(min-width:821px){#hero #pick{position:absolute;left:clamp(16px,3vw,44px);bottom:0;line-height:1.3}#pick span{display:block}}
+#price{font-weight:700;font-size:30px}
+.facts{display:grid;gap:16px;margin-top:28px}
+.facts dt{font-weight:700;font-size:24px;color:var(--accent)}
+.facts dd{margin:0;font-size:19px}
+#shop{background:#02060ae8;padding:clamp(64px,10vh,120px) clamp(20px,7vw,120px)}
+#shop h2{font-size:clamp(56px,8vw,110px)}
+#list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));column-gap:64px;margin:36px 0}
+.item{display:grid;grid-template-columns:1fr auto auto;gap:18px;align-items:center;padding:16px 0;border-bottom:1px solid #ffffff2e}
+.item b{font-size:22px;color:var(--c)}
+.item i{font-style:normal}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:44px;height:44px;border-radius:50%;border:0;background:#ffffff1f;font-size:22px;cursor:pointer}
+.qty button:hover{background:#ffffff45}
+.qty output{min-width:28px;text-align:center;font-weight:700}
+.sum{display:flex;flex-wrap:wrap;align-items:center;gap:20px 32px;font-size:26px}
+.hire{margin-top:clamp(64px,10vh,110px);padding-top:clamp(40px,6vh,64px);border-top:1px solid #ffffff2e}
+.hire p{font-size:22px;margin:18px 0 28px;max-width:40ch}
+@media(max-width:820px){
+  .top{grid-template-columns:1fr auto;padding-top:12px}.top nav{display:none}.top small{max-width:22ch;text-align:right;line-height:1.2}
+  .stage:not(#hero){align-items:flex-end;padding-bottom:9svh}.stage p{font-size:18px;margin-top:12px}.facts{gap:8px;margin-top:16px}.facts dt{font-size:20px}.facts dd{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}:root{transition:none}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div id="grab" role="button" tabindex="0" aria-label="Відкрити банку"></div>
+<header class="top">
+  <a class="logo" href="#hero">Грім</a>
+  <nav><a href="#taste">Смак</a><a href="#inside">Склад</a><a href="#shop">Замовити</a></nav>
+  <small>Портфоліо <a href="https://t.me/motyanW" target="_blank" rel="noopener">@motyanW</a>. Бренд вигаданий.</small>
+</header>
+<main>
+  <section class="stage" id="hero">
+    <h1>Грім. Холодна кава</h1>
+    <div class="controls">
+      <p id="pick" aria-live="polite"></p>
+      <p id="hint">Крутіть банку, а клік її відкриє</p>
+      <div class="dots" id="dots" aria-label="Смаки"></div>
+      <div class="row">
+        <button class="arrow" id="prev" aria-label="Попередній смак"><svg viewBox="0 0 20 20"><path d="M13 3 6 10l7 7"/></svg></button>
+        <a class="btn" href="#taste">Відкрити смак</a>
+        <button class="arrow" id="next" aria-label="Наступний смак"><svg viewBox="0 0 20 20"><path d="m7 3 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+  </section>
+  <section class="stage" id="taste"><div aria-live="polite"><h2 id="name"></h2><p id="about"></p><p id="price"></p></div></section>
+  <section class="stage" id="lid"><div><h2>330 мл холоду</h2><p>Тримайте в холодильнику й відкривайте одразу. Банка швидко холоне і влазить у підсклянник авто.</p></div></section>
+  <section class="stage right" id="inside"><div><h2>Що всередині</h2><dl class="facts"><div><dt>Кава</dt><dd>Арабіка, настояна в холодній воді 16 годин</dd></div><div><dt id="extra"></dt><dd id="extraText"></dd></div><div><dt>Без цукру</dt><dd>Солодкість можна додати самому</dd></div></dl></div></section>
+  <section id="shop">
+    <h2>Зберіть свою шістку</h2>
+    <div id="list"></div>
+    <div class="sum"><span id="total" aria-live="polite"></span><button class="btn" id="order">Замовити</button></div>
+    <div class="hire"><h2>Хочеш такий сайт?</h2><p>Оживлю твій продукт так само: кава, напій, косметика, техніка.</p><a class="btn" href="https://t.me/motyanW?text=%D0%9F%D1%80%D0%B8%D0%B2%D1%96%D1%82%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%81%D0%B0%D0%B9%D1%82%2C%20%D1%8F%D0%BA%20%C2%AB%D0%93%D1%80%D1%96%D0%BC%C2%BB" target="_blank" rel="noopener">Написати @motyanW</a></div>
+  </section>
+</main>
+<script>
+// c: колір світла, d: темний фон, b: фарба банки, m: блискавка на банці, s: дрібний текст
+const FLAVORS = [
+  { name: 'Чорна', c: '#7cc8ff', d: '#06243d', b: '#0a0d12', m: '#1f5f8c', s: '#7cc8ff', price: 75, about: 'Чиста холодна кава. Щільна, з гірким шоколадом у кінці.', extra: 'Нічого зайвого', text: 'Лише кава й вода' },
+  { name: 'Вишня', c: '#ff3b52', d: '#3a0310', b: '#8d0a1f', m: '#4d0410', s: '#ffd9d2', price: 85, about: 'Кисла вишня на початку, темна кава після неї.', extra: 'Вишня', text: 'Сік холодного віджиму' },
+  { name: 'М’ята', c: '#35f2a0', d: '#02301f', b: '#07724a', m: '#033d28', s: '#d6ffe9', price: 85, about: 'Холодить двічі: від льоду і від м’яти.', extra: 'М’ята', text: 'Настій свіжого листя' },
+  { name: 'Лаванда', c: '#a98bff', d: '#1a0c45', b: '#4b2ba6', m: '#27125f', s: '#efe6ff', price: 90, about: 'Квітковий аромат і м’яка кава без гіркоти.', extra: 'Лаванда', text: 'Настій сушених квітів' },
+  { name: 'Апельсин', c: '#ff7a24', d: '#3a1402', b: '#cf4a06', m: '#7c2802', s: '#fff0d8', price: 85, about: 'Цедра бадьорить ще до першого ковтка.', extra: 'Апельсин', text: 'Сік і цедра' },
+  { name: 'Карамель', c: '#ffc53d', d: '#332002', b: '#e0a21a', m: '#8a5c05', s: '#2a1600', price: 90, about: 'Палена карамель, ваніль і трохи солі.', extra: 'Карамель', text: 'Аромат карамелі й дрібка солі' },
+];
+const $ = id => document.getElementById(id);
+let target = 0;                       // куди їде карусель, може бути від'ємним
+const flavorAt = n => ((n % FLAVORS.length) + FLAVORS.length) % FLAVORS.length;
+$('dots').innerHTML = FLAVORS.map(f => `<button style="--c:${f.c}" aria-label="${f.name}"></button>`).join('');
+function go(n) {
+  target = n;
+  const i = flavorAt(n), f = FLAVORS[i], root = document.documentElement.style;
+  root.setProperty('--accent', f.c); root.setProperty('--deep', f.d);
+  $('name').textContent = f.name; $('about').textContent = f.about; $('price').textContent = `${f.price} грн`;
+  $('pick').innerHTML = `${f.name}, <span>330 мл, ${f.price} грн</span>`; $('extra').textContent = f.extra; $('extraText').textContent = f.text;
+  [...$('dots').children].forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+  dispatchEvent(new Event('flavor'));
+}
+$('prev').onclick = () => go(target - 1);
+$('next').onclick = () => go(target + 1);
+$('dots').onclick = e => {
+  const k = [...$('dots').children].indexOf(e.target.closest('button'));
+  if (k < 0) return;
+  let step = k - flavorAt(target);     // найкоротшим шляхом
+  if (step > 3) step -= 6; if (step < -2) step += 6;
+  go(target + step);
+};
+addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(target - 1); if (e.key === 'ArrowRight') go(target + 1); });
+let from = null;
+addEventListener('pointerdown', e => { from = scrollY > innerHeight / 2 || e.target.closest('button,a,#grab,#shop') ? null : e.clientX; });
+addEventListener('pointerup', e => { if (from !== null && Math.abs(e.clientX - from) > 40) go(target + (e.clientX < from ? 1 : -1)); from = null; });
+addEventListener('pointercancel', () => { from = null; });
+
+const cart = FLAVORS.map((_, i) => i < 3 ? 2 : 0);
+function shop() {
+  $('list').innerHTML = FLAVORS.map((f, i) => `<div class="item" style="--c:${f.c}"><b>${f.name}</b><i>${f.price} грн</i><div class="qty"><button data-i="${i}" data-d="-1" aria-label="Менше: ${f.name}">−</button><output>${cart[i]}</output><button data-i="${i}" data-d="1" aria-label="Більше: ${f.name}">+</button></div></div>`).join('');
+  const n = cart.reduce((a, b) => a + b), sum = cart.reduce((a, b, i) => a + b * FLAVORS[i].price, 0);
+  $('total').textContent = n ? `Банок: ${n}, разом ${sum} грн` : 'Додайте хоча б одну банку';
+  $('order').disabled = !n;
+}
+$('list').onclick = e => {
+  const { i, d } = e.target.dataset;
+  if (d === undefined) return;
+  cart[i] = Math.max(0, Math.min(24, cart[i] + +d));
+  shop();
+  $('list').querySelector(`[data-i="${i}"][data-d="${d}"]`).focus();
+};
+$('order').onclick = () => { $('total').textContent = 'Це портфоліо, банки не продаються. А такий сайт можна замовити нижче.'; };
+go(0); shop();
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FACE = '"Sofia Sans Extra Condensed"', N = FLAVORS.length, TAU = Math.PI * 2, DEG = Math.PI / 180;
+const mix = THREE.MathUtils.lerp, ease = x => x * x * (3 - 2 * x), clamp = THREE.MathUtils.clamp, mod = THREE.MathUtils.euclideanModulo;
+const near = a => mod(a + Math.PI, TAU) - Math.PI;                  // той самий кут у межах -180…180°
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+// ---------- етикетки: колір, рельєф і світіння; чіткий набір лише для обраного смаку ----------
+const phone = innerWidth < 820, packs = {}, waiting = {};
+window.PACK = (name, list) => { packs[name] = list; waiting[name]?.(); };
+const asked = {}, load = name => asked[name] ||= new Promise((done, fail) => { waiting[name] = done; const s = document.createElement('script'); s.src = `tex/${name}.js`; s.onerror = () => { delete asked[name]; fail(new Error(name)); }; document.head.append(s); });
+async function picture(name, i, width, color) {
+  const bytes = Uint8Array.from(atob(packs[name][i]), c => c.charCodeAt(0));
+  const bmp = await createImageBitmap(new Blob([bytes], { type: 'image/webp' }), { imageOrientation: 'flipY', premultiplyAlpha: 'none', colorSpaceConversion: 'none', resizeWidth: width, resizeHeight: Math.round(width * 2608 / 4096), resizeQuality: 'high' });
+  const t = new THREE.Texture(bmp); t.flipY = false; t.wrapS = THREE.RepeatWrapping; t.anisotropy = 16; if (color) t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true;
+  return t;
+}
+const trio = async (name, w) => { await load(name); const half = Math.max(1024, w / 2); return Promise.all([picture(name, 0, w, true), picture(name, 1, half), picture(name, 2, half)]); };
+
+await Promise.race([Promise.all([document.fonts.load(`italic 900 100px ${FACE}`, 'ГРІМ'), document.fonts.load('700 46px "Sofia Sans"', 'Кава')]), new Promise(r => setTimeout(r, 4000))]).catch(() => {});
+const plain = await Promise.all(FLAVORS.map((_, i) => trio('s' + i, 1024)));   // спершу лише легкі картинки, приблизно по 100 КБ
+
+const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' });
+renderer.toneMapping = THREE.NeutralToneMapping;
+document.body.prepend(renderer.domElement);
+renderer.domElement.setAttribute('aria-hidden', 'true');
+const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(30, 1, .1, 60);
+const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 }));
+const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), .16, .5, 1.25);
+
+const NOISE = `float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.5;}return s;}`;
+const sky = { a: { value: new THREE.Color() }, b: { value: new THREE.Color() }, t: { value: 0 }, flash: { value: 0 }, bx: { value: 1 }, c: { value: new THREE.Vector2() }, aspect: { value: 1 } };
+
+// ---------- вода на «склі» екрана: краплі заломлюють картинку, середина лишається чистою ----------
+const glass = new ShaderPass(new THREE.ShaderMaterial({
+  uniforms: { tDiffuse: { value: null }, t: sky.t, aspect: sky.aspect },
+  vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}',
+  fragmentShader: `varying vec2 u;uniform sampler2D tDiffuse;uniform float t,aspect;${NOISE}
+  vec3 slide(vec2 p,float s){                       // зсув.xy і товщина води
+    p*=vec2(s,s*.32);float col=floor(p.x);p.y+=t*(.035+.05*h(vec2(col,s)))+h(vec2(col,3.1))*7.;
+    vec2 id=vec2(col,floor(p.y)),f=vec2(fract(p.x),fract(p.y));float r=h(id+s);if(r<.45)return vec3(0.);
+    float k=fract(t*.07*(.6+r)+r*9.),y=.82-.62*k-.05*sin(k*31.)*(1.-k),x=.5+(r-.72)*.9+.05*sin(f.y*17.+r*30.);
+    vec2 d=vec2(f.x-x,(f.y-y)/.32);float R=.13+.12*h(id+7.),m=smoothstep(R,R*.35,length(d*vec2(1.,d.y>0.?.7:1.)));
+    float tail=smoothstep(.055,.0,abs(f.x-x))*smoothstep(y,y+.03,f.y)*smoothstep(.95,y,f.y)*step(.5,fract(f.y*17.+r*5.))*.6;
+    return vec3(d*m+vec2(f.x-x,0.)*tail*2.,m+tail*.5);}
+  vec3 beads(vec2 p,float s){p*=s;vec2 id=floor(p),f=fract(p)-.5;float r=h(id+s),life=fract(r*7.+t*.035);vec2 q=f-(vec2(h(id+1.7),h(id+4.2))-.5)*.55;float R=.06+.2*r*r,m=smoothstep(R,R*.3,length(q))*smoothstep(0.,.08,life)*smoothstep(1.,.75,life)*step(.5,h(id+9.));return vec3(q*m,m);}
+  void main(){vec2 p=u*vec2(aspect,1.);float far=smoothstep(.33,.47,abs(u.x-.5))*smoothstep(1.05,.8,u.y+.35*(1.-smoothstep(.4,.5,abs(u.x-.5))));
+    vec3 w=slide(p,7.)+slide(p+3.7,12.)*.8+beads(p,15.)+beads(p+1.3,27.)*.6;w*=far;
+    vec2 o=w.xy*vec2(1./aspect,1.);vec4 c=texture2D(tDiffuse,u-o*.34);
+    float m=clamp(w.z,0.,1.);c.rgb*=1.+m*.22;c.rgb+=smoothstep(.02,.1,dot(w.xy,vec2(-.6,.8)))*m*.22;
+    gl_FragColor=c;}`,
+}));
+composer.addPass(new RenderPass(scene, camera)); composer.addPass(bloom); if (!calm) composer.addPass(glass); composer.addPass(new OutputPass());
+
+// ---------- студія з Blender: ті самі лампи, на тих самих місцях ----------
+const LAMPS = [[-4.8, .4, 1.3, 1, 6.5, 7], [-4, .4, 4, .1, 6, 9], [4.8, 0, .6, .7, 6.5, 6.5], [1.6, 3.6, 8, 4.6, 3, 7], [-2.9, 6.4, 2.6, 1.1, 3, 4], [2.8, 5.6, 4.4, .35, 2.4, 5], [0, -7, 2.5, 3, 1.2, 2.5], [-2.6, 1.2, -3.4, 1, 5, 11, 1], [2.8, -.6, -3.2, .8, 5, 11, 1]];
+const pmrem = new THREE.PMREMGenerator(renderer);
+function studio(accent) {
+  const room = new THREE.Scene(), glowC = new THREE.Color(accent);
+  room.add(new THREE.Mesh(new THREE.SphereGeometry(30), new THREE.MeshBasicMaterial({ color: 0x0a0d12, side: THREE.BackSide })));
+  for (const [x, y, z, w, h, power, tinted] of LAMPS) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ side: THREE.DoubleSide })); m.material.color.copy(tinted ? glowC : new THREE.Color(1, 1, 1)).multiplyScalar(power); m.position.set(x, y, z); m.lookAt(0, 0, 0); room.add(m); }
+  const cube = new THREE.WebGLCubeRenderTarget(256, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
+  new THREE.CubeCamera(.1, 60, cube).update(renderer, room);
+  return { map: pmrem.fromScene(room, 0, .1, 100, { size: 512 }).texture, cube: cube.texture };
+}
+const NEON = ['#4fb8ff', '#ff4058', '#22e896', '#9a6bff', '#ff8a1e', '#ffc93a'], PAINT = ['#0a2236', '#c00022', '#009a5f', '#6431dc', '#f45c00', '#eb9c00'], DARK = ['#010409', '#33000a', '#002416', '#150540', '#4a1400', '#432000'];
+const envs = NEON.map(studio);
+scene.environment = studio('#707782').map;
+
+// ---------- форма банки ----------
+const canvasOf = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
+const curve = (pts, n = 90) => new THREE.SplineCurve(pts.map(([x, y]) => new THREE.Vector2(x, y))).getPoints(n);
+const bodyGeo = new THREE.CylinderGeometry(.5, .5, 2, 96, 1, true).rotateY(Math.PI);
+const neckGeo = new THREE.LatheGeometry(curve([[.5, 1], [.498, 1.025], [.487, 1.06], [.466, 1.1], [.444, 1.135], [.43, 1.158], [.428, 1.17]], 40), 96);
+const heelGeo = new THREE.LatheGeometry(curve([[.4, -1.105], [.43, -1.085], [.468, -1.05], [.492, -1.022], [.5, -1]], 30), 96);
+const baseGeo = new THREE.LatheGeometry(curve([[.001, -1.0], [.18, -1.02], [.29, -1.065], [.345, -1.125], [.37, -1.135], [.39, -1.12], [.4, -1.105]], 50), 96);
+// закатаний край, стінка вниз, глибока канавка і підйом до панелі
+const seamGeo = new THREE.LatheGeometry(curve([[.428, 1.168], [.441, 1.172], [.4445, 1.185], [.4445, 1.205], [.441, 1.222], [.432, 1.23], [.421, 1.227], [.4145, 1.214], [.408, 1.18], [.398, 1.14], [.389, 1.108], [.381, 1.094], [.371, 1.089], [.361, 1.094], [.355, 1.108], [.35, 1.126], [.342, 1.137], [.331, 1.14]], 150), 128);
+const LID = 1.14, R = .332, bump1 = (d, w) => Math.exp(-(d * d) / (w * w)), soft = THREE.MathUtils.smoothstep;
+function teardrop(x, z) {                            // відстань до заглибини під отвором і язичком
+  const z1 = .15, r1 = .152, z2 = -.165, r2 = .112, h = z1 - z2, b = (r1 - r2) / h, a = Math.sqrt(1 - b * b), px = Math.abs(x), pz = z1 - z, k = -b * px + a * pz;
+  if (k < 0) return Math.hypot(px, pz) - r1;
+  if (k > a * h) return Math.hypot(px, pz - h) - r2;
+  return px * a + pz * b - r1;
+}
+const mouthD = (x, z) => (Math.hypot(x / .118, (z - .162) / .108) - 1) * .112;
+function lidHeight(x, z) {
+  const t = teardrop(x, z), m = mouthD(x, z), c = Math.hypot(x, z);
+  let y = -.017 * (1 - soft(t, -.024, .002)) + .0035 * bump1(t - .006, .008);
+  y += -.0055 * bump1(m, .0042) + .0042 * bump1(m + .02, .009) + .0025 * (1 - soft(m, -.07, -.03));   // лінія розкриття
+  y += -.016 * (1 - soft(Math.hypot(x, (z + .165) * .9), .02, .068));                                  // місце для пальця
+  y += .013 * (1 - soft(c, .03, .055));                                                                 // підйом під заклепкою
+  return y + .003 * bump1(c - .312, .008);
+}
+const lidGeo = (() => {
+  const rings = 190, segs = 420, pos = [0, LID + lidHeight(0, 0), 0], uv = [.5, .5], idx = [];
+  for (let i = 1; i <= rings; i++) for (let j = 0; j < segs; j++) {
+    const a = j / segs * Math.PI * 2, x = Math.sin(a) * R * i / rings, z = Math.cos(a) * R * i / rings;
+    pos.push(x, LID + lidHeight(x, z), z); uv.push(.5 + x / R / 2, .5 - z / R / 2);
+  }
+  const at = (i, j) => i ? 1 + (i - 1) * segs + j % segs : 0;
+  for (let i = 0; i < rings; i++) for (let j = 0; j < segs; j++) { idx.push(at(i, j), at(i + 1, j), at(i + 1, j + 1)); if (i) idx.push(at(i, j), at(i + 1, j + 1), at(i, j + 1)); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+  return g;
+})();
+const lidBump = (() => {                             // сліди прокату і видавлений текст
+  const S = 1024, c = canvasOf(S, S), g = c.getContext('2d');
+  g.fillStyle = '#777'; g.fillRect(0, 0, S, S);
+  for (let i = 0; i < 2600; i++) { g.fillStyle = rnd() < .5 ? '#ffffff0b' : '#0000000d'; g.fillRect(rnd() * S - 200, rnd() * S, 200 + rnd() * 900, 1); }
+  g.fillStyle = '#fff'; g.font = '700 46px "Sofia Sans"'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  const arc = (text, mid) => [...text].forEach((ch, i) => { g.save(); g.translate(S / 2, S / 2); g.rotate(mid + (i - (text.length - 1) / 2) * .078); g.fillText(ch, 0, -432); g.restore(); });
+  arc('ХОЛОДНА КАВА', -1.12); arc('ВІДКРИЙ ГРІМ', 1.12);
+  const t = new THREE.CanvasTexture(c); t.anisotropy = 8; return t;
+})();
+const tabLine = curve([[0, .078], [.038, .074], [.066, .052], [.076, .015], [.071, -.04], [.066, -.1], [.066, -.15], [.054, -.188], [.028, -.204], [0, -.207]], 40);
+const outline = [...tabLine, ...tabLine.slice(1, -1).reverse().map(p => new THREE.Vector2(-p.x, p.y))];
+const ring = (rx, ry, y, n = 48) => Array.from({ length: n }, (_, i) => { const a = i / n * Math.PI * 2, q = v => Math.sign(v) * Math.abs(v) ** .72; return new THREE.Vector2(q(Math.cos(a)) * rx, y + q(Math.sin(a)) * ry); });
+const grip = ring(.04, .046, -.132), slit = [];
+for (let i = 0; i <= 24; i++) { const a = Math.PI * (1.16 + .68 * i / 24); slit.push(new THREE.Vector2(Math.cos(a) * .047, Math.sin(a) * .047)); }
+for (let i = 24; i >= 0; i--) { const a = Math.PI * (1.16 + .68 * i / 24); slit.push(new THREE.Vector2(Math.cos(a) * .04, Math.sin(a) * .04)); }
+const tabShape = new THREE.Shape(outline); tabShape.holes.push(new THREE.Path(grip), new THREE.Path(slit));
+const flat = g => g.rotateX(Math.PI / 2);            // малюнок язичка лежить у площині x-z
+const tabGeo = flat(new THREE.ExtrudeGeometry(tabShape, { depth: .006, bevelEnabled: true, bevelSize: .002, bevelThickness: .002, bevelSegments: 2 }));
+const curl = (pts, w) => flat(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(p.x, p.y, .003)), true), 160, w, 12, true));
+const edgeGeo = curl(outline.filter((_, i) => i % 2 === 0), .0095), gripGeo = curl(grip, .0062);
+const rivetGeo = new THREE.LatheGeometry(curve([[.034, 0], [.035, .006], [.031, .012], [.023, .0145], [.017, .012], [.01, .0095], [.0005, .009]], 40).reverse(), 48);
+// панель отвору вирізана з кришки окремо, щоб банка відкривалась
+const mouthGeo = lidGeo.clone(); { const p = lidGeo.attributes.position, a = lidGeo.index.array, rest = [], cut = []; for (let i = 0; i < a.length; i += 3) { const x = (p.getX(a[i]) + p.getX(a[i + 1]) + p.getX(a[i + 2])) / 3, z = (p.getZ(a[i]) + p.getZ(a[i + 1]) + p.getZ(a[i + 2])) / 3; (mouthD(x, z) < -.002 ? cut : rest).push(a[i], a[i + 1], a[i + 2]); } lidGeo.setIndex(rest); mouthGeo.setIndex(cut); }
+
+// ---------- краплі: лінза з етикеткою всередині ----------
+const COUNT = phone ? 700 : 2000, spots = [];
+{
+  const grid = new Map(), sizes = Array.from({ length: COUNT }, (_, i) => i < COUNT * .14 ? .009 + rnd() ** 2.6 * .019 : .0032 + rnd() ** 2 * .0062).sort((a, b) => b - a);
+  for (const s of sizes) for (let tries = 0; tries < 12; tries++) {
+    const a = (rnd() - .5) * TAU, h = -.985 + rnd() * 2.07, ka = Math.floor(a / .1), kh = Math.floor(h / .05); let free = !(s > .0062 && Math.abs(a) < 1.15 && (h > .8 && h < .99 || h > -.96 && h < -.8 || Math.abs(h + .53) < .15) || s > .0062 && Math.abs(a) > 2.25 && h < .82 && h > -.82);   // великі краплі не лягають на дрібний текст
+    for (let i = -1; i < 2 && free; i++) for (let j = -1; j < 2 && free; j++) for (const d of grid.get(`${ka + i},${kh + j}`) || []) if (Math.hypot((a - d.a) * .5, h - d.h) < (s + d.s) * 1.12) { free = false; break; }
+    if (!free) continue;
+    const d = { a, h, s, runny: s > .017 && rnd() < .55, w: .9 + rnd() * .2, l: .95 + rnd() * .4, k: rnd() }, key = `${ka},${kh}`; if (!grid.has(key)) grid.set(key, []); grid.get(key).push(d); spots.push(d); break;
+  }
+}
+const roundGeo = new THREE.IcosahedronGeometry(1, phone ? 2 : 4), runnyGeo = roundGeo.clone(); { const p = runnyGeo.attributes.position; for (let i = 0; i < p.count; i++) { const y = Math.max(0, p.getY(i)); p.setX(i, p.getX(i) * (1 - .62 * y)); p.setZ(i, p.getZ(i) * (1 - .5 * y)); } runnyGeo.computeVertexNormals(); }
+const neckR = h => h <= 1 ? .5 : .5 - .037 * ((h - 1) / .1) ** 1.6;
+function wet(list, geo, mat) {
+  const g = new THREE.InstancedBufferGeometry().copy(geo), m = new THREE.InstancedMesh(g, mat, list.length), at = new Float32Array(list.length * 3), o = new THREE.Object3D();
+  list.forEach((d, i) => { const r = neckR(d.h); o.position.set(Math.sin(d.a) * r, d.h, Math.cos(d.a) * r); o.rotation.set(0, d.a, 0); o.scale.set(d.s * d.w, d.s * d.l * (d.runny ? 1.5 + d.k * .8 : 1), d.s * (d.runny ? .46 : .55)); o.updateMatrix(); m.setMatrixAt(i, o.matrix); at.set([.5 + d.a / TAU, (d.h + 1) / 2, d.s], i * 3); });
+  g.setAttribute('spot', new THREE.InstancedBufferAttribute(at, 3)); m.frustumCulled = false; return m;
+}
+const water = i => new THREE.ShaderMaterial({
+  uniforms: { map: { value: plain[i][0] }, env: { value: envs[i].cube }, paint: { value: new THREE.Color(PAINT[i]) }, dim: { value: 1 } },
+  vertexShader: `attribute vec3 spot;varying vec3 vN,vB,vL,vP;varying vec3 vS;void main(){vS=spot;vL=normalize(position);mat3 im=mat3(instanceMatrix);vec3 n=normal/vec3(dot(im[0],im[0]),dot(im[1],im[1]),dot(im[2],im[2]));
+    vN=normalize(mat3(modelMatrix)*(im*n));vB=normalize(mat3(modelMatrix)*im[2]);vec4 w=modelMatrix*instanceMatrix*vec4(position,1.);vP=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
+  fragmentShader: `uniform sampler2D map;uniform samplerCube env;uniform vec3 paint;uniform float dim;varying vec3 vN,vB,vL,vP;varying vec3 vS;void main(){vec3 N=normalize(vN),V=normalize(cameraPosition-vP),B=normalize(vB);
+    vec2 bend=vL.xy*vS.z*-.9;vec2 at=vS.xy+bend*vec2(.3183,.5);vec3 base=at.y<1.?texture2D(map,at,-1.).rgb:paint;
+    vec3 soft=textureCube(env,B,5.5).rgb;float lit=clamp(dot(soft,vec3(.333))*.55+.42,.3,1.15);
+    float rim=1.-smoothstep(.15,.95,max(dot(N,V),0.)),low=smoothstep(.75,-.85,vL.y);       // світло збирається внизу краплі
+    vec3 col=base*lit*mix(.5,1.75,low);col*=1.-.6*rim*(1.-low*.6);
+    float f=.03+.97*pow(1.-max(dot(N,V),0.),5.);vec3 R=textureCube(env,reflect(-V,N),.5).rgb;col+=min(R,vec3(9.))*f*1.2;
+    gl_FragColor=vec4(col*dim,1.);}`,
+});
+
+// ---------- матеріали й збірка ----------
+const liquid = new THREE.CircleGeometry(.44, 48).rotateX(-Math.PI / 2), inside = new THREE.LatheGeometry([[.35, 1.12], [.41, 1.05], [.47, .96], [.47, .85]].map(p => new THREE.Vector2(...p)), 64);
+const cans = FLAVORS.map((f, i) => {
+  const outer = new THREE.Group(), u = { dim: { value: 1 }, glow: { value: .3 }, neon: { value: new THREE.Color(NEON[i]) } }, add = (g, m, to = outer) => { const x = new THREE.Mesh(g, m); to.add(x); return x; };
+  const own = (m, neon) => { m.envMap = envs[i].map; m.onBeforeCompile = s => { Object.assign(s.uniforms, u); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform float dim,glow;uniform vec3 neon;').replace('#include <opaque_fragment>', 'outgoingLight*=dim;\n#include <opaque_fragment>'); if (neon) s.fragmentShader = s.fragmentShader.replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance+=neon*glow*texture2D(roughnessMap,vRoughnessMapUv).r+diffuseColor.rgb*.1;'); }; m.customProgramCacheKey = () => neon ? 'neon' : 'dim'; return m; };
+  const film = { clearcoat: .8, clearcoatRoughness: .05 }, [map, normalMap, aux] = plain[i];
+  const skin = own(new THREE.MeshPhysicalMaterial({ ...film, map, normalMap, normalScale: new THREE.Vector2(.8, .8), roughnessMap: aux, metalnessMap: aux, roughness: 1, metalness: 1 }), true);
+  const paint = own(new THREE.MeshPhysicalMaterial({ ...film, color: PAINT[i], metalness: .62, roughness: .26, side: THREE.DoubleSide })), dark = own(new THREE.MeshPhysicalMaterial({ ...film, color: DARK[i], metalness: .62, roughness: .26, side: THREE.DoubleSide }));
+  const steel = own(new THREE.MeshStandardMaterial({ color: 0xd9dde3, metalness: 1, roughness: .17, side: THREE.DoubleSide })), brushed = own(new THREE.MeshPhysicalMaterial({ color: 0xd0d4da, metalness: 1, roughness: .34, anisotropy: .5, bumpMap: lidBump, bumpScale: 1.4, envMapIntensity: .6, side: THREE.DoubleSide })), tint = own(new THREE.MeshStandardMaterial({ color: NEON[i], metalness: 1, roughness: .26, envMapIntensity: .8, side: THREE.DoubleSide }));
+  add(bodyGeo, skin); add(neckGeo, paint); add(heelGeo, dark); add(baseGeo, steel); add(seamGeo, steel); add(lidGeo, brushed);
+  add(liquid, own(new THREE.MeshPhysicalMaterial({ color: 0x1c0a03, roughness: .04, clearcoat: 1 }))).position.y = 1; add(inside, own(new THREE.MeshStandardMaterial({ color: 0x15181c, metalness: .6, roughness: .5, side: THREE.DoubleSide })));
+  const tab = new THREE.Group(); [tabGeo, edgeGeo, gripGeo].forEach(g => add(g, tint, tab)); tab.position.y = LID + .013; tab.rotation.x = .035;
+  const flap = new THREE.Group(); flap.position.set(-.108, LID, .162); add(mouthGeo, brushed, flap).position.set(.108, -LID, -.162);
+  add(rivetGeo, steel).position.y = LID + .012; outer.add(tab, flap);
+  const wetSkin = water(i), a = wet(spots.filter(d => !d.runny), roundGeo, wetSkin), b = wet(spots.filter(d => d.runny), runnyGeo, wetSkin); outer.add(a, b);
+  scene.add(outer); return Object.assign(outer, { u, skin, wetSkin, tab, flap, beads: a, all: a.count });
+});
+// чіткі етикетки: обраний смак і два сусідні, зайві звільняють пам'ять
+const sharp = new Map(), WIDTH = phone ? 2048 : 4096;
+async function sharpen(i) {
+  if (sharp.has(i)) { const v = sharp.get(i); sharp.delete(i); sharp.set(i, v); return; }
+  sharp.set(i, null);
+  let set; try { set = await trio('t' + i, WIDTH); } catch { sharp.delete(i); return; }        // немає мережі: лишаємо легку етикетку
+  delete packs['t' + i]; delete asked['t' + i];
+  set.forEach(t => renderer.initTexture(t)); dress(i, set); sharp.set(i, set);
+  for (const [k, v] of sharp) { if (sharp.size <= 3) break; if (v && k !== i) { dress(k, plain[k]); v.forEach(t => t.dispose()); sharp.delete(k); } }
+}
+function dress(i, [map, normalMap, aux]) { const { skin, wetSkin } = cans[i]; skin.map = map; skin.normalMap = normalMap; skin.roughnessMap = skin.metalnessMap = aux; wetSkin.uniforms.map.value = map; }
+
+// холодна пара над відкритим отвором
+// ---------- фон: дим, сяйво, блискавка ----------
+const back = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
+  uniforms: sky, depthTest: false, depthWrite: false,
+  vertexShader: 'varying vec2 u;void main(){u=position.xy;gl_Position=vec4(position.xy,1.,1.);}',
+  fragmentShader: `varying vec2 u;uniform vec3 a,b;uniform float t,flash,bx,aspect;uniform vec2 c;${NOISE}
+  void main(){vec2 p=u*vec2(aspect,1.);
+    float w=fbm(p*1.5-t*.05),f=fbm(p*1.05+vec2(t*.06,-t*.025)+w*1.5);
+    vec2 q=p-c;float glow=exp(-dot(q,q)*.7);
+    vec3 col=mix(b*.08,b*1.05,smoothstep(.22,.8,f));
+    col+=a*pow(smoothstep(.36,.95,f),2.2)*(.12+glow*.75);
+    col+=a*glow*.05+a*.16*smoothstep(-.35,-1.1,u.y)*f;
+    float x=bx+(n(vec2(p.y*2.6,bx*9.))-.5)*.75+(n(vec2(p.y*11.,bx*5.))-.5)*.14,d=abs(p.x-x);
+    col+=(mix(a,vec3(1.),.25)*.0045/(d+.006)+a*.09*exp(-d*2.2))*flash*smoothstep(-.5,.1,p.y);
+    col*=1.-.75*smoothstep(.55,2.2,length(u*vec2(1.15,1.25)));
+    gl_FragColor=vec4(col/(1.+col*.35),1.);}`,
+}));
+back.frustumCulled = false; back.renderOrder = -10; scene.add(back);
+
+// ---------- велика назва позаду банок ----------
+const titles = FLAVORS.map(f => {
+  const probe = canvasOf(1, 1).getContext('2d'), font = `italic 900 460px ${FACE}`, text = f.name.toUpperCase();
+  probe.font = font;
+  const c = canvasOf(Math.ceil(probe.measureText(text).width) + 90, 470), g = c.getContext('2d'), fill = g.createLinearGradient(0, 60, 0, 430);
+  fill.addColorStop(0, '#fff'); fill.addColorStop(1, '#ffffffc0');
+  g.font = font; g.textBaseline = 'middle'; g.fillStyle = fill; g.fillText(text, 36, 250);
+  const map = new THREE.CanvasTexture(c); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(c.width / c.height, 1), new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false }));
+  m.ratio = c.width / c.height; m.renderOrder = -5; scene.add(m);
+  return m;
+});
+
+// ---------- дощ: три глибини, м'які краї, яскрава голівка краплі ----------
+const quad = new THREE.PlaneGeometry(1, 1);
+function many(count, fill) { const g = new THREE.InstancedBufferGeometry(); g.index = quad.index; g.setAttribute('position', quad.attributes.position); g.setAttribute('uv', quad.attributes.uv); const d = new Float32Array(count * 4); for (let i = 0; i < count; i++) d.set(fill(i), i * 4); g.setAttribute('k', new THREE.InstancedBufferAttribute(d, 4)); g.instanceCount = count; return g; }
+const rain = new THREE.Mesh(many(400, () => [(rnd() - .5) * 2, rnd(), rnd() ** .8, rnd()]), new THREE.ShaderMaterial({
+  uniforms: { t: sky.t, a: sky.a, flash: sky.flash, aspect: sky.aspect }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  vertexShader: `attribute vec4 k;uniform float t,aspect;varying vec2 u;varying float o;void main(){u=uv;float z=mix(5.2,-7.,k.z),dist=9.-z,half_=dist*.29,H=half_*2.+1.6;
+    float len=mix(.55,.95,k.w)*mix(.75,1.15,k.z),wide=mix(.02,.013,k.z)*mix(.7,1.2,k.w),v=mix(11.,15.,k.w);
+    vec2 slant=normalize(vec2(-.13,1.));vec2 c=vec2(k.x*(half_*aspect+.8),half_+.8-mod(t*v+k.y*97.,H));c.x+=c.y*-.13;
+    vec2 p=c+slant*position.y*len+vec2(slant.y,-slant.x)*position.x*wide;
+    o=mix(.03,.34,smoothstep(.25,.6,k.z))*mix(.5,1.,k.w)*(1.-smoothstep(.75,1.,k.z)*.55);gl_Position=projectionMatrix*viewMatrix*vec4(p,z,1.);}`,
+  fragmentShader: `varying vec2 u;varying float o;uniform vec3 a;uniform float flash;void main(){float x=abs(u.x-.5)*2.,edge=1.-x*x,run=smoothstep(1.,.1,u.y)*smoothstep(0.,.03,u.y),core=pow(edge,3.);
+    gl_FragColor=vec4(mix(a,vec3(1.),.25+.55*core*smoothstep(.45,.02,u.y))*(1.+flash*1.4),edge*run*o);}`,
+}));
+rain.frustumCulled = false; rain.renderOrder = 4;
+// бризки там, де дощ б'є по верху банки
+const splash = new THREE.Mesh(many(110, () => [rnd() * TAU, rnd(), rnd(), rnd()]), new THREE.ShaderMaterial({
+  uniforms: { t: sky.t, a: sky.a, at: { value: new THREE.Vector3() }, size: { value: 1 }, lean: { value: 0 }, on: { value: 1 } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  vertexShader: `attribute vec4 k;uniform float t,size,lean,on;uniform vec3 at;varying vec2 u;varying float o;void main(){u=uv-.5;float life=fract(t*(1.3+k.w)+k.y*13.),T=life*.42,seat=floor(t*(1.3+k.w)+k.y*13.);
+    float ang=k.x+seat*2.4,R=mix(.36,.5,k.z);vec2 q=vec2(cos(ang)*R,mix(1.22,1.02,smoothstep(.43,.5,R))+.045*sin(ang)*-1.);
+    q+=vec2(cos(ang)*mix(.3,1.,k.y),mix(.7,1.5,k.w))*T+vec2(0.,-3.2*T*T);
+    float c=cos(lean),s=sin(lean);q=vec2(c*q.x-s*q.y,s*q.x+c*q.y)*size;
+    o=(1.-life)*smoothstep(0.,.06,life)*on;float r=mix(.007,.02,k.y*k.w)*size;gl_Position=projectionMatrix*viewMatrix*vec4(at+vec3(q+position.xy*r*2.,.15-.3*step(0.,sin(ang))),1.);}`,
+  fragmentShader: 'varying vec2 u;varying float o;uniform vec3 a;void main(){float d=length(u)*2.;gl_FragColor=vec4(mix(a,vec3(1.),.65),(smoothstep(1.,.55,d)*.45+smoothstep(.45,0.,length(u-vec2(-.12,.14))*2.))*o*.8);}',
+}));
+splash.frustumCulled = false; splash.renderOrder = 5;
+if (!calm) scene.add(rain, splash);
+
+// ---------- зерна, лід, стрічка ----------
+const beanGeo = new THREE.SphereGeometry(1, 40, 28); { const p = beanGeo.attributes.position; for (let i = 0; i < p.count; i++) { let [x, y, z] = [p.getX(i) * .68, p.getY(i), p.getZ(i)]; y = y > 0 ? y * .34 - .2 * Math.exp(-((x - .1 * Math.sin(z * 3)) ** 2) / .012) : y * .55; p.setXYZ(i, x, y, z); } beanGeo.computeVertexNormals(); }
+const swarm = (geo, mat, count, min, max) => {
+  const m = new THREE.InstancedMesh(geo, mat, count);
+  m.bits = Array.from({ length: count }, () => ({ a: rnd() * TAU, h: (rnd() - .5) * 3.6, r: 1.5 + rnd() * 2, s: min + rnd() * (max - min), w: .15 + rnd() * .4, q: rnd() * 6 }));
+  m.frustumCulled = false; m.renderOrder = -2; scene.add(m); return m;
+};
+const beans = swarm(beanGeo, new THREE.MeshPhysicalMaterial({ color: 0x4a2412, roughness: .4, clearcoat: .6, clearcoatRoughness: .3 }), 44, .06, .13);
+const ice = swarm(new RoundedBoxGeometry(1, 1, 1, 4, .16), new THREE.MeshPhysicalMaterial({ color: 0xdff2ff, roughness: .05, transparent: true, opacity: .32, clearcoat: 1, envMapIntensity: 1.5, depthWrite: false }), 14, .14, .3);
+class Coil extends THREE.Curve { getPoint(u, o = new THREE.Vector3()) { const a = u * Math.PI * 5; return o.set(Math.cos(a) * (.85 + u * .35), (u - .5) * 3.2, Math.sin(a) * (.85 + u * .35)); } }
+const coil = new THREE.Mesh(new THREE.TubeGeometry(new Coil(), 260, .016, 8), new THREE.ShaderMaterial({
+  uniforms: { t: sky.t, a: sky.a, k: { value: 0 } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  vertexShader: 'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader: 'varying vec2 v;uniform float t,k;uniform vec3 a;void main(){float g=pow(fract(v.x-t*.22),5.)+.4*pow(fract(v.x-t*.22+.5),8.);gl_FragColor=vec4(a*1.7+.2,g*k*smoothstep(0.,.08,v.x)*smoothstep(1.,.92,v.x));}',
+}));
+coil.renderOrder = 3; scene.add(coil);
+
+const mist = new THREE.Mesh(many(26, () => [rnd(), rnd(), rnd(), rnd()]), new THREE.ShaderMaterial({
+  uniforms: { t: sky.t, at: { value: new THREE.Vector3() }, size: { value: 1 }, on: { value: 0 } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  vertexShader: `attribute vec4 k;uniform float t,size,on;uniform vec3 at;varying vec2 u;varying float o,q;void main(){u=uv-.5;q=k.x*40.;float life=fract(t*(.16+.1*k.y)+k.z);vec3 p=at+vec3((k.x-.5)*.16+sin(t*.7+k.w*6.)*.12*life+life*.16*(k.w-.5)*4.,life*(.75+.5*k.y),.03)*size;
+    float r=mix(.09,.62,life)*size;o=smoothstep(0.,.15,life)*pow(1.-life,1.6)*on;gl_Position=projectionMatrix*viewMatrix*vec4(p+vec3(position.xy*r*2.,0.),1.);}`,
+  fragmentShader: `varying vec2 u;varying float o,q;uniform float t;${NOISE}void main(){float d=length(u)*2.,m=fbm(u*3.2+q-vec2(0.,t*.25));gl_FragColor=vec4(vec3(.82,.9,1.),smoothstep(1.,.1,d)*smoothstep(.25,.8,m)*o*.34);}`,
+}));
+mist.frustumCulled = false; mist.renderOrder = 6; scene.add(mist);
+
+// ---------- відкриття по кліку: бризки кави, хвиля і звук ----------
+const spray = new THREE.Mesh(many(phone ? 240 : 620, () => [rnd() * TAU, rnd(), rnd(), rnd()]), new THREE.ShaderMaterial({
+  uniforms: { u: { value: 9 }, at: { value: new THREE.Vector3() }, dir: { value: new THREE.Vector3(0, 1, 0) }, size: { value: 1 } }, transparent: true, depthWrite: false,
+  vertexShader: `attribute vec4 k;uniform float u,size;uniform vec3 at,dir;varying vec2 q;varying float o,c;void main(){q=uv-.5;c=k.w;float T=max(0.,u-k.z*k.z*.3),life=1.25;
+    vec3 side=normalize(cross(dir,vec3(.3,.1,1.))),up=cross(side,dir);float wide=pow(k.y,.7)*.75;vec3 v=normalize(dir+(side*cos(k.x)+up*sin(k.x))*wide)*mix(2.,5.2,k.w*k.w);
+    vec3 p=at+(v*T*(1.-.22*T)+vec3(0.,-3.6*T*T,0.))*size;o=step(.001,T)*smoothstep(life,life*.55,T);
+    float r=mix(.0045,.026,pow(k.y*k.z,2.2)*1.6)*size;vec4 m=viewMatrix*vec4(p,1.);vec2 run=(viewMatrix*vec4(v+vec3(0.,-7.2*T,0.),0.)).xy;float sp=length(run);run=sp>.01?run/sp:vec2(0.,1.);
+    m.xy+=(vec2(run.y,-run.x)*position.x+run*position.y*(1.+min(sp*.55,2.6)))*r*2.;gl_Position=projectionMatrix*m;}`,
+  fragmentShader: `varying vec2 q;varying float o,c;void main(){float d=length(q)*2.;if(d>1.)discard;vec3 col=mix(vec3(.11,.035,.01),vec3(.5,.24,.09),c);col*=.45+1.5*smoothstep(-.1,.95,d)*smoothstep(.45,-.45,q.y)+.35*(1.-d);
+    col+=smoothstep(.26,.0,length(q-vec2(-.13,.2))*2.)*1.1;gl_FragColor=vec4(col,smoothstep(1.,.78,d)*o);}`,
+}));
+spray.frustumCulled = false; spray.renderOrder = 7; scene.add(spray);
+const wave = new THREE.Mesh(quad, new THREE.ShaderMaterial({
+  uniforms: { u: spray.material.uniforms.u, a: sky.a }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  vertexShader: 'varying vec2 q;void main(){q=uv-.5;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader: 'varying vec2 q;uniform float u;uniform vec3 a;void main(){float T=u/.55,d=length(q)*2.,r=pow(clamp(T,0.,1.),.45);gl_FragColor=vec4(mix(a,vec3(1.),.4),smoothstep(.045,0.,abs(d-r*.92))*(1.-clamp(T,0.,1.))*.4);}',
+}));
+wave.renderOrder = 6; scene.add(wave);
+let audio;
+function sound() {                                                  // звук створюється кодом, без файлів
+  try {
+    audio ||= new AudioContext(); audio.resume(); const t = audio.currentTime + .01, out = audio.createGain(); out.gain.value = .32; out.connect(audio.destination);
+    const len = audio.sampleRate * 2, buf = audio.createBuffer(1, len, audio.sampleRate), d = buf.getChannelData(0); for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    const hiss = (type, freq, q, at, peak, fall) => { const n = audio.createBufferSource(), f = audio.createBiquadFilter(), g = audio.createGain(); n.buffer = buf; f.type = type; f.frequency.value = freq; f.Q.value = q; g.gain.setValueAtTime(.0001, t + at); g.gain.exponentialRampToValueAtTime(peak, t + at + .004); g.gain.exponentialRampToValueAtTime(.0001, t + at + fall); n.connect(f).connect(g).connect(out); n.start(t + at, Math.random() * .3); n.stop(t + at + fall + .02); };
+    const knock = (from, to, at, peak, fall) => { const o = audio.createOscillator(), g = audio.createGain(); o.frequency.setValueAtTime(from, t + at); o.frequency.exponentialRampToValueAtTime(to, t + at + fall); g.gain.setValueAtTime(peak, t + at); g.gain.exponentialRampToValueAtTime(.0001, t + at + fall); o.connect(g).connect(out); o.start(t + at); o.stop(t + at + fall + .02); };
+    hiss('bandpass', 3200, 1.2, 0, .5, .035); hiss('bandpass', 2300, .8, .1, 1, .06); knock(210, 70, .1, .8, .11); knock(2700, 1500, .1, .12, .05); hiss('highpass', 4200, .5, .11, .75, .4); hiss('highpass', 6500, .5, .2, .16, 1.6);
+  } catch { /* без звуку банка теж відкриється */ }
+}
+let popped = false, popAt = -9, popFlap = 0, bow = 0;
+function pop() {
+  if (popped) { popped = false; return; }                           // другий клік закриває
+  popped = true; popAt = clock.getElapsed(); homing = true; intro = vx = vy = 0; charge = .75; document.body.classList.add('popped'); sound(); strike(1.5);
+}
+
+// ---------- пози за екранами: x y z, нахил до нас, оберт, нахил убік, масштаб ----------
+const WIDE = [[0, -.3, 0, .12, 0, -.06, 1.08], [1.65, 0, 1, .1, 3.0, .13, 1.4], [1.5, -.45, 1.6, .98, TAU + .1, .06, 1.5], [-1.75, 0, .8, .14, TAU + .16, -.17, 1.4], [0, .4, -3, .1, TAU, 0, 1]];
+const TALL = [[0, -.2, 0, .12, 0, -.06, 1.02], [0, .82, 0, .1, 3.1, .1, 1], [0, .55, .6, .95, TAU + .05, .04, 1.08], [0, .95, 0, .14, TAU, -.14, .94], [0, 1, -3, .1, TAU, 0, .8]];
+let tall = false, viewW = 8, now = target, scroll = 0, px = 0, py = 0, mx = 0, my = 0, flash = 0, lastFlash = -9, density = 0;
+let intro = calm ? 0 : -TAU, vx = 0, vy = 0, held = null, homing = false, charge = 0;
+const free = new THREE.Quaternion(), same = new THREE.Quaternion(), step = new THREE.Quaternion(), axis = new THREE.Vector3(), grab = $('grab');
+function resize() {
+  const w = innerWidth, h = innerHeight;
+  tall = w / h < .85;
+  density ||= tall ? Math.min(devicePixelRatio, 1.75) : clamp(devicePixelRatio * 1.5, 1.5, 2);   // запас пікселів, щоб краї були гострі
+  renderer.setPixelRatio(density); composer.setPixelRatio(density);
+  renderer.setSize(w, h, false); composer.setSize(w, h);
+  camera.aspect = sky.aspect.value = w / h; camera.updateProjectionMatrix();
+  viewW = 2 * Math.tan(Math.PI / 12) * 9 * camera.aspect;
+}
+addEventListener('resize', resize); resize();
+
+// ---------- обертання в будь-який бік ----------
+const pose = new Array(7), hero = new THREE.Vector3(), spot = new THREE.Vector3();
+let radius = 100;
+function spin(dx, dy) { const a = Math.hypot(dx, dy); if (a > 1e-5) free.premultiply(step.setFromAxisAngle(axis.set(dy / a, dx / a, 0), a)).normalize(); }
+let tap = null;
+grab.addEventListener('pointerdown', e => { tap = { x: e.clientX, y: e.clientY, at: performance.now() }; held = e.pointerId; grab.setPointerCapture(held); intro = vx = vy = 0; homing = false; document.body.classList.add('turned'); });
+grab.addEventListener('pointermove', e => {
+  if (held !== e.pointerId) return;
+  const dx = e.movementX / radius, dy = e.movementY / radius; spin(dx, dy); vx = mix(vx, dx * 60, .35); vy = mix(vy, dy * 60, .35);
+});
+for (const n of ['pointerup', 'pointercancel']) grab.addEventListener(n, e => {
+  held = null;
+  if (n === 'pointerup' && tap && performance.now() - tap.at < 350 && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) < 9) pop();   // клік, а не обертання
+  tap = null;
+});
+grab.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!e.repeat) pop(); } });
+addEventListener('pointermove', e => { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; });
+
+const colA = new THREE.Color(), colB = new THREE.Color(), dummy = new THREE.Object3D(), clock = new THREE.Timer();
+function strike(gap) {                                              // не частіше, ніж раз на gap секунд: часте блимання небезпечне
+  if (calm || clock.getElapsed() - lastFlash < gap) return;
+  flash = 1; lastFlash = clock.getElapsed(); sky.bx.value = (Math.random() < .5 ? -1 : 1) * (.85 + Math.random() * .6) * Math.min(1, camera.aspect);
+}
+async function light() {
+  const i = flavorAt(target), f = FLAVORS[i]; colA.set(f.c); colB.set(f.d); homing = true; popped = false; strike(1.5);
+  await sharpen(i); if (!phone && i === flavorAt(target)) { await sharpen((i + 1) % N); if (i === flavorAt(target)) await sharpen((i + N - 1) % N); }
+}
+addEventListener('flavor', light); light(); sky.a.value.copy(colA); sky.b.value.copy(colB);
+
+function place(m, t, burst, at) {
+  m.bits.forEach((b, i) => {
+    const a = b.a + t * b.w * .35, r = b.r * mix(1.25, .92, burst) + (tall ? -.3 : 0);
+    dummy.position.set(at.x + Math.cos(a) * r * mix(1.5, 1, burst), at.y + b.h * mix(1.1, .75, burst) + Math.sin(t * b.w + b.q) * .15, at.z - .5 - Math.abs(Math.sin(a)) * r);
+    dummy.rotation.set(t * b.w + b.q, t * b.w * .8, b.q); dummy.scale.setScalar(b.s * mix(.75, 1.25, burst)); dummy.updateMatrix(); m.setMatrixAt(i, dummy.matrix);
+  });
+  m.instanceMatrix.needsUpdate = true;
+}
+const lean = new THREE.Euler(), qa = new THREE.Quaternion(), qb = new THREE.Quaternion(), UP = new THREE.Vector3(0, 1, 0), SIDE = new THREE.Vector3(1, 0, 0);
+const facing = (out, tilt, turn, side) => out.setFromEuler(lean.set(tilt, 0, side)).multiply(qb.setFromAxisAngle(UP, turn));
+let slow = 0, frames = 0;
+renderer.setAnimationLoop(stamp => {
+  clock.update(stamp);
+  const raw = clock.getDelta(), dt = Math.min(raw, .05), t = calm ? 0 : clock.getElapsed();
+  grab.hidden = scrollY > innerHeight * 3.6; document.body.classList.toggle('ordering', scrollY > innerHeight * 3.75);   // шапка не лягає на замовлення
+  if (scrollY > innerHeight * 5) return;                            // сцену повністю закриває замовлення
+  if (++frames > 60 && frames < 180) slow += raw;
+  if (frames === 180 && slow / 119 > .03) { density = 1; bloom.enabled = glass.enabled = false; resize(); }   // слабка відеокарта
+
+  const k = s => calm ? 1 : 1 - Math.exp(-dt * s);
+  now += (target - now) * k(5); scroll += (scrollY / innerHeight - scroll) * k(9);
+  px += (mx - px) * k(3); py += (my - py) * k(3); flash *= Math.exp(-dt * 4.5); intro *= Math.exp(-dt * 2.6);
+  sky.a.value.lerp(colA, k(4)); sky.b.value.lerp(colB, k(4)); sky.t.value = t; sky.flash.value = flash;
+
+  const P = tall ? TALL : WIDE, s = clamp(scroll, 0, 4), i0 = Math.min(3, Math.floor(s)), e = ease(s - i0);
+  for (let j = 0; j < 7; j++) pose[j] = mix(P[i0][j], P[i0 + 1][j], e);
+  if (!tall) pose[6] *= mix(1, clamp(camera.aspect / 1.45, .68, 1), clamp(s, 0, 1));
+  const big = 9 / (9 - pose[2]), edge = Math.max(0, viewW / 2 / big - .6 * pose[6]); pose[0] = clamp(pose[0], -edge, edge);   // у вузькому вікні банка не виїжджає за край
+  if (held === null) {
+    spin(vx * dt, vy * dt); const f = Math.exp(-dt * 1.5); vx *= f; vy *= f;
+    const still = Math.abs(s - Math.round(s)) < .07;
+    if (homing || !still) { free.slerp(same, k(homing ? 4 : 7)); vx *= .85; vy *= .85; if (homing && free.angleTo(same) < .01) homing = false; }
+  }
+  const speed = Math.hypot(vx, vy); charge += (clamp(speed / 13, 0, 1) - charge) * k(2.5); if (charge > .8) strike(3);   // розкрутили сильно: блискавка
+  const away = ease(clamp(s, 0, 1)), gap = clamp(viewW * .27, 1.2, 2.35), head = flavorAt(Math.round(now));
+  hero.set(pose[0], pose[1] + Math.sin(t * .9 + head * 1.7) * .055, pose[2]);
+  const since = calm ? 9 : clock.getElapsed() - popAt, snap = 1 - (1 - clamp(since / .13, 0, 1)) ** 3, kick = popped ? Math.exp(-since * 6) : 0;
+  popFlap = popped ? Math.max(popFlap, ease(clamp((since - .09) / .1, 0, 1))) : popFlap * (1 - k(10)); if (popped) popFlap = clamp((since - .09) / .1, 0, 1);
+  bow += ((popped && Math.abs(s - 2) > .5 ? .7 : 0) - bow) * k(8);
+  const lift = Math.max(Math.sin(Math.PI * clamp((s - 1.5) / .75, 0, 1)), popped ? snap * (1 - ease(clamp((since - .45) / .5, 0, 1))) : 0), open = Math.max(THREE.MathUtils.smoothstep(s, 1.68, 1.95), popFlap);
+  hero.y += kick * Math.sin(since * 26) * .09;
+  cans.forEach((can, i) => {
+    const d = mod(i - now + N / 2, N) - N / 2, far = Math.min(Math.abs(d), 1), w = 1 - far, main = i === head;
+    can.visible = Math.abs(d) < 2.95 && (w > 0 || away < .98);
+    const T = titles[i], fade = clamp(1 - Math.abs(d) * 1.7, 0, 1) * (1 - away);
+    T.visible = can.visible && fade > .01; T.material.opacity = fade;
+    if (!can.visible) return;
+    can.position.set(pose[0] + d * gap * (1 + away * 4), pose[1] - far * .12 + Math.sin(t * .9 + i * 1.7) * .055, pose[2] - Math.abs(d) * 1.15);
+    facing(qa, mix(.08, pose[3], w) + (main ? Math.sin(t * .43) * .03 : 0), mix(d * .5, pose[4], w) + (main ? intro : 0) + Math.sin(t * .5 + i * 2) * .1 + px * .14 * w, mix(i % 2 ? .15 : -.13, pose[5], w) + Math.sin(t * .6 + i) * .025);
+    can.quaternion.copy(main ? step.copy(same).slerp(free, w).multiply(qb.setFromAxisAngle(SIDE, bow * w + kick * Math.sin(since * 30) * .07)).multiply(qa) : qa);
+    if (main) can.position.y = hero.y - far * .12;
+    can.scale.setScalar(mix(pose[6] * .66, pose[6], w) * (main ? 1 + kick * .07 : 1));
+    can.u.dim.value = can.wetSkin.uniforms.dim.value = mix(.34, 1, ease(w));       // сусідні банки в тіні й не відволікають
+    can.u.glow.value = main ? .16 + Math.sin(t * 1.7) * .04 + flash * .5 + charge * 1.6 : .06;
+    can.beads.count = main ? can.all : Math.min(can.all, 420);
+    can.tab.rotation.x = .035 + (main ? lift : 0) * 1.02; can.flap.rotation.z = main ? -open * 1.25 : 0;
+    const wide = viewW * (11.6 / 9) * (tall ? .96 : .84), high = Math.min(wide / T.ratio, tall ? 1.3 : 2.35);
+    T.scale.set(high, high, 1); T.position.set(d * viewW * .9 - px * .12, (tall ? 1.92 : 2.56 - high / 2) + away * 1.2, -2.6);
+  });
+  const burst = ease(clamp(1 - Math.abs(s - 3), 0, 1));
+  place(beans, t, burst, hero); place(ice, t * .8, burst, hero);
+  coil.position.copy(hero); coil.rotation.set(.12, t * .4, pose[5]); coil.scale.setScalar(pose[6]); coil.material.uniforms.k.value = ease(clamp(1 - Math.abs(s - 1) * 1.1, 0, 1)) * .8 + charge * .9;
+  const upright = clamp(1 - free.angleTo(same) * 3, 0, 1), S = splash.material.uniforms; S.at.value.copy(hero); S.size.value = pose[6]; S.lean.value = pose[5]; S.on.value = s < 1.15 || s > 2.85 ? clamp(1 - Math.abs(now - Math.round(now)) * 5, 0, 1) * upright * (1 - popFlap) : 0;
+  const M = mist.material.uniforms; cans[head].localToWorld(M.at.value.set(0, 1.15, .16)); M.size.value = pose[6]; M.on.value = Math.max(open * clamp(1 - Math.abs(s - 2) * 1.4, 0, 1), popFlap * (.6 + 1.5 * Math.exp(-since * 1.3)));
+  const J = spray.material.uniforms; J.u.value = popped ? since - .1 : 9; if (since < .16) { J.at.value.copy(M.at.value); J.dir.value.copy(UP).applyQuaternion(cans[head].quaternion); J.dir.value.y += .55; J.dir.value.normalize(); } J.size.value = pose[6];
+  spray.visible = wave.visible = popped && since > .1 && since < 2; wave.position.copy(M.at.value); wave.scale.setScalar(4 * pose[6]);
+  sky.c.value.set(pose[0] / 2.41, pose[1] / 2.41);
+  camera.position.set(px * .22, -py * .14, 9); camera.lookAt(0, 0, 0); camera.updateMatrixWorld();
+  spot.copy(hero).project(camera); radius = .5 * pose[6] / (2 * Math.tan(Math.PI / 12) * (9 - hero.z)) * innerHeight;
+  const gw = radius * 2.3, gh = radius * mix(5, 3.4, clamp((pose[3] - .2) * 1.4, 0, 1));
+  grab.style.cssText = `width:${gw}px;height:${gh}px;transform:translate(${(spot.x + 1) / 2 * innerWidth - gw / 2}px,${(1 - spot.y) / 2 * innerHeight - gh / 2}px)`;
+  composer.render();
+});
+document.body.classList.add('ready');
+</script>
+</body>
+</html>
