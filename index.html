@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Мої сайти</title>
-<meta name="description" content="П'ять сайтів на одній сторінці: 3D-банка холодної кави, острів-банк, 3D-кав'ярня, кафе і сторінка послуг.">
+<meta name="description" content="Чотири сайти на одній сторінці: 3D-банка холодної кави, сайт про дисципліну, 3D-кав'ярня і острів-банк.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 @font-face{font-family:Montserrat;font-weight:500;font-display:swap;src:url(fonts/montserrat-medium.woff) format("woff")}
@@ -30,22 +30,21 @@ footer{margin-top:clamp(40px,6vw,90px);max-width:72ch;font-size:15px}
 </style>
 </head>
 <body>
-<header class="top"><h1>Мої сайти</h1><p>П'ять сайтів, грудень 2026. Натисніть на картинку, і сайт відкриється просто тут.</p></header>
+<header class="top"><h1>Мої сайти</h1><p>Чотири сайти, грудень 2026. Натисніть на картинку, і сайт відкриється просто тут.</p></header>
 <main>
-<a class="s big" href="#grim"><i><img src="img/grim.jpg" alt="П'ять бляшанок холодної кави ГРІМ"></i><h2>ГРІМ</h2><p>Холодна кава в бляшанці, живе 3D. Банку можна крутити в усі боки й відкрити, є шість смаків і кошик, який рахує суму.</p><span class="go">Відкрити сайт</span></a>
-<a class="s" href="#skarb"><i><img src="img/skarb.jpg" alt="Острів-банк у стилі гравюри"></i><h2>Скарб</h2><p>Банк на летючому острові. Гравюра оживає під курсором, змінюються пори року, день і ніч.</p><span class="go">Відкрити сайт</span></a>
+<a class="s" href="#grim"><i><img src="img/grim.jpg" alt="П'ять бляшанок холодної кави ГРІМ"></i><h2>ГРІМ</h2><p>Холодна кава в бляшанці, живе 3D. Банку можна крутити в усі боки й відкрити, є шість смаків і кошик, який рахує суму.</p><span class="go">Відкрити сайт</span></a>
+<a class="s" href="#disciplina"><i><img src="img/disciplina.jpg" alt="Чорно-білий сайт «Дисциплина»"></i><h2>«Дисциплина»</h2><p>Чорно-білий сайт про дисципліну: 14 біографій, архівні записи, ожилі гравюри, тест і таймер. Російською.</p><span class="go">Відкрити сайт</span></a>
 <a class="s" href="#vanilla-coffee-3d"><i><img src="img/vc3.jpg" alt="Напої Vanilla coffee у 3D"></i><h2>Vanilla coffee 3D</h2><p>Концепт для справжньої кав'ярні у Славутичі. Можна зібрати каву, підписати стакан, побачити ціну й розібрати напій на шари.</p><span class="go">Відкрити сайт</span></a>
-<a class="s" href="#teplytsia"><i><img src="img/teplytsia.jpg" alt="Сайт кафе Теплиця"></i><h2>Кафе «Теплиця»</h2><p>Меню за розділами, ціни та години роботи.</p><span class="go">Відкрити сайт</span></a>
-<a class="s" href="#uslugi"><i><img src="img/uslugi.jpg" alt="Сайт послуг Код и плейсы"></i><h2>«Код и плейсы»</h2><p>Сторінка послуг: сайти, боти й плейси в Roblox. Відмічаєш потрібне, і заявка пишеться сама. Російською.</p><span class="go">Відкрити сайт</span></a>
+<a class="s" href="#skarb"><i><img src="img/skarb.jpg" alt="Острів-банк у стилі гравюри"></i><h2>Скарб</h2><p>Банк на летючому острові. Гравюра оживає під курсором, змінюються пори року, день і ніч.</p><span class="go">Відкрити сайт</span></a>
 </main>
-<footer>Назви й ціни вигадані. Винятки: Vanilla coffee, це концепт, а не офіційний сайт кав'ярні, і «Код и плейсы», це справжні послуги.</footer>
+<footer>ГРІМ і Скарб вигадані, ціни теж. Vanilla coffee: це концепт, а не офіційний сайт кав'ярні.</footer>
 <div id="view" hidden role="dialog" aria-modal="true" aria-labelledby="name"><div><button id="back">Усі сайти</button><b id="name"></b></div></div>
 <script>
 {
-  const NAMES = { grim: 'ГРІМ', skarb: 'Скарб', teplytsia: 'Кафе «Теплиця»', 'vanilla-coffee-3d': 'Vanilla coffee 3D, концепт', uslugi: 'Код и плейсы' }, view = document.getElementById('view'), root = document.documentElement; let y = 0, from = null;
+  const NAMES = { grim: 'ГРІМ', skarb: 'Скарб', disciplina: 'Дисциплина', 'vanilla-coffee-3d': 'Vanilla coffee 3D, концепт' }, LINKS = { disciplina: 'https://kiverovma-cpu.github.io/disciplina/' }, view = document.getElementById('view'), root = document.documentElement; let y = 0, from = null;
   const show = () => { // адреса після # каже, який сайт відкрити: #grim, #skarb...
     const key = location.hash.slice(1), name = NAMES[key]; view.querySelector('iframe')?.remove(); view.hidden = !name; root.style.overflow = name ? 'hidden' : '';
-    if (name) { const f = document.createElement('iframe'); f.src = key + '/index.html'; f.title = name; f.allow = 'fullscreen; clipboard-write'; view.append(f); document.getElementById('name').textContent = name; document.getElementById('back').focus(); } else { scrollTo({ top: y, behavior: 'instant' }); from?.focus({ preventScroll: true }); }
+    if (name) { const f = document.createElement('iframe'); f.src = LINKS[key] || key + '/index.html'; f.title = name; f.allow = 'fullscreen; clipboard-write'; view.append(f); document.getElementById('name').textContent = name; document.getElementById('back').focus(); } else { scrollTo({ top: y, behavior: 'instant' }); from?.focus({ preventScroll: true }); }
   };
   const close = () => { location.hash = ''; };
   document.querySelectorAll('a.s').forEach(a => { a.onclick = () => { y = scrollY; from = a; }; if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { a.onpointermove = e => { if (e.pointerType !== 'mouse') return; const r = a.firstElementChild.getBoundingClientRect(), s = a.style; s.setProperty('--y', ((e.clientX - r.left) / r.width - .5) * 9 + 'deg'); s.setProperty('--x', (.5 - Math.min(1, (e.clientY - r.top) / r.height)) * 7 + 'deg'); }; a.onpointerleave = () => a.removeAttribute('style'); } });
