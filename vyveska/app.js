@@ -26,9 +26,9 @@
     }
   }
   function flat() {
-    document.body.classList.add('flat');
-    for (const s of [stage, stage2]) { $('.still', s).src = 'img/lit.webp'; if (!$('.plate', s)) s.insertBefore(h('span', { className: 'plate' }), $('.still', s).nextSibling); }
-    document.documentElement.style.setProperty('--cover', 'url(img/lit.webp)'); place();
+    const src = `img/lit${st.kind === 'kava' ? '' : '_' + st.kind}.webp`; document.body.classList.add('flat');
+    for (const s of [stage, stage2]) { $('.still', s).src = src; if (!$('.plate', s)) s.insertBefore(h('span', { className: 'plate' }), $('.still', s).nextSibling); }
+    document.documentElement.style.setProperty('--cover', `url(${src})`); place();
   }
   const ease = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
   let walked = 0, closing = false, px = 0, py = 0;
@@ -63,7 +63,7 @@
       else S.L.forEach((l, i) => S.letter(i, 0, i * 12));
       S.shop(kind, hex(K[kind].paint), hex(K[kind].light)).catch(() => {});
     }
-    mini && mini.open(kind, shown());
+    mini && mini.open(kind, shown()); if (document.body.classList.contains('flat')) flat();
   }
   function names() {
     const n = shown(); $$('[data-name]').forEach(e => e.textContent = n);

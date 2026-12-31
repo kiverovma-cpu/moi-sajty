@@ -328,6 +328,7 @@ fieldset input:focus-visible + span { outline: 3px solid var(--lamp); outline-of
 
 /* без WebGL: готовые снимки вместо живой сцены */
 .flat .stage canvas { display: none; }
+.flat .night .still { filter: brightness(.42) saturate(.75); }
 .flat .m-cover { background-image: var(--cover); background-size: 206% auto; background-position: 50% 27%; }
 .plate { position: absolute; transform: translate(-50%, -50%); font: 400 40px/1 var(--sign); color: var(--cream); white-space: nowrap; text-shadow: 0 0 6px var(--lamp), 0 0 26px var(--lamp-glow); }
 
