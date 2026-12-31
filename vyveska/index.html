@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru" data-kind="kava">
+<head>
+<meta charset="utf-8">
+<title>Вывеска и сайт</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Напишите название заведения, и вывеска загорится. Внутри уже ждёт пример вашего сайта.">
+<meta name="theme-color" content="#17130e">
+<meta property="og:title" content="Ваша вывеска уже горит">
+<meta property="og:description" content="Зайдите внутрь и посмотрите, каким может быть ваш сайт.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:image" content="https://kiverovma-cpu.github.io/moi-sajty/vyveska/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<link rel="preload" as="font" type="font/woff2" href="fonts/yanone-kaffeesatz-cyrillic.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/onest-cyrillic.woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<noscript><style>.still { opacity: 1; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }</style></noscript>
+</head>
+<body>
+
+<a class="skip" href="#site">Перейти к примеру сайта</a>
+
+<header class="top">
+  <a class="mark" href="#street">Vanta</a>
+  <nav aria-label="Разделы">
+    <a href="#works">Работы</a>
+    <a href="#ask">Что умеет сайт</a>
+    <a class="write" href="https://t.me/motyanW" target="_blank" rel="noopener">Написать</a>
+  </nav>
+</header>
+
+<main>
+
+<div class="walk">
+  <div class="stage" id="stage">
+    <img class="still" src="img/still.webp" alt="" width="1080" height="1194" fetchpriority="high">
+    <canvas id="gl" role="img" aria-label="Ночная улица после дождя. Над витриной светится вывеска с названием заведения."></canvas>
+    <div class="room" id="room"></div>
+  </div>
+
+  <section class="hero" id="street">
+    <div class="wide">
+      <div class="say">
+        <h1 id="h1">Напишите название, и вывеска загорится</h1>
+        <p>Делаю сайты. Пример вашего уже внутри.</p>
+      </div>
+      <form class="name" id="nameform" autocomplete="off">
+        <label for="name">Название заведения</label>
+        <input id="name" name="name" type="text" maxlength="28" placeholder="Кофе на углу" enterkeyhint="go" spellcheck="false">
+        <fieldset id="kinds">
+          <legend>Что у вас</legend>
+          <label><input type="radio" name="kind" id="k-kava" value="kava" checked><span>Кофейня</span></label>
+          <label><input type="radio" name="kind" id="k-kvity" value="kvity"><span>Цветы</span></label>
+          <label><input type="radio" name="kind" id="k-pizza" value="pizza"><span>Пиццерия</span></label>
+          <label><input type="radio" name="kind" id="k-barber" value="barber"><span>Барбершоп</span></label>
+          <label><input type="radio" name="kind" id="k-sto" value="sto"><span>Автосервис</span></label>
+        </fieldset>
+        <button class="btn" type="submit">Зайти внутрь</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="inside" id="site">
+    <div class="wide">
+      <div class="tell">
+        <h2>Так может выглядеть сайт «<span data-name>Кофе на углу</span>»</h2>
+        <p id="how">Полистайте телефон и закажите кофе. Заказ придёт вам сообщением.</p>
+        <p class="back"><a href="#street">Изменить название</a></p>
+      </div>
+      <div class="phone">
+        <div class="screen" id="screen" tabindex="0" role="region" aria-label="Пример сайта заведения"><noscript>Чтобы полистать пример, включите JavaScript.</noscript></div>
+        <p class="clock" id="clock" aria-hidden="true"></p>
+        <img src="img/phone.webp" alt="" width="720" height="1480">
+      </div>
+      <div class="owner">
+        <div class="feed" id="feed" aria-live="polite">
+          <p class="who">Ваш Telegram</p>
+          <p class="quiet" id="quiet">Пока тихо. Сделайте заказ в телефоне.</p>
+        </div>
+        <p class="note">Это пример: названия и цены вымышлены. На вашем сайте будут ваши.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section class="works" id="works">
+  <div class="wide">
+    <h2>Дальше по улице</h2>
+    <p>Четыре сайта, которые можно открыть прямо сейчас.</p>
+  </div>
+  <div class="strip" id="strip" tabindex="0" role="region" aria-label="Работы, листаются вбок">
+    <div class="alley">
+      <img src="img/alley.webp" alt="" width="3400" height="959" loading="lazy">
+      <a class="box" style="--i:0" href="https://kiverovma-cpu.github.io/moi-sajty/#vanilla-coffee-3d" target="_blank" rel="noopener"><b>Vanilla coffee</b><span>Концепт для кофейни, живое 3D</span></a>
+      <a class="box" style="--i:1" href="https://kiverovma-cpu.github.io/moi-sajty/#grim" target="_blank" rel="noopener"><b lang="uk">Грім</b><span>Холодный кофе в банке, живое 3D</span></a>
+      <a class="box" style="--i:2" href="https://kiverovma-cpu.github.io/moi-sajty/#skarb" target="_blank" rel="noopener"><b lang="uk">Скарб</b><span>Остров-банк в стиле гравюры</span></a>
+      <a class="box" style="--i:3" href="https://kiverovma-cpu.github.io/moi-sajty/#disciplina" target="_blank" rel="noopener"><b>Дисциплина</b><span>Чёрно-белый сайт о дисциплине</span></a>
+    </div>
+  </div>
+  <div class="wide under">
+    <p class="note">Грім и Скарб вымышлены. Vanilla coffee это концепт, а не официальный сайт кофейни.</p>
+    <div class="steps"><button type="button" id="prev">Назад</button><button type="button" id="next">Дальше</button></div>
+  </div>
+</section>
+
+<section class="ask" id="ask">
+  <div class="wide">
+    <h2>Что должен уметь ваш сайт?</h2>
+    <form class="want" id="want">
+      <label><input type="checkbox" checked><span>Меню с ценами</span></label>
+      <label><input type="checkbox" checked><span>Предзаказ</span></label>
+      <label><input type="checkbox"><span>Доставка</span></label>
+      <label><input type="checkbox"><span>Фото заведения</span></label>
+    </form>
+    <div class="letter">
+      <p class="who">Ваше сообщение</p>
+      <p id="msg">Здравствуйте! Хочу сайт для своего заведения. Сколько это стоит?</p>
+      <a class="btn" id="send" href="https://t.me/motyanW" target="_blank" rel="noopener">Написать в Telegram</a>
+      <p class="note">Откроется чат с @motyanW, текст уже будет вставлен.<br>Цену назову до начала работы.</p>
+    </div>
+  </div>
+</section>
+
+<section class="night" id="night">
+  <div class="stage" id="stage2"><img class="still" src="img/still.webp" alt="" width="1080" height="1194" loading="lazy"></div>
+  <div class="wide">
+    <h2>Заведение закрыто. Сайт работает.</h2>
+    <p id="late">Ночью люди тоже ищут, где завтра выпить кофе.</p>
+    <div class="acts">
+      <a class="btn" id="send2" href="https://t.me/motyanW" target="_blank" rel="noopener">Написать в Telegram</a>
+      <button class="plain" type="button" id="copy" hidden>Скопировать ссылку</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="wide foot">
+  <p>Vanta, сайты для местных заведений</p>
+  <p><a href="https://t.me/motyanW" target="_blank" rel="noopener">Telegram @motyanW</a></p>
+  <p>Улица, заведения и блюда созданы в 3D.</p>
+</footer>
+
+<script src="kinds.js"></script>
+<script src="scene.js"></script>
+<script src="site.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
