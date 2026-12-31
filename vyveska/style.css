@@ -141,6 +141,7 @@ fieldset input:focus-visible + span { outline: 3px solid var(--lamp); outline-of
 @media (hover: hover) { fieldset label:hover input:not(:checked) + span { background: var(--cream-wash-2); } }
 
 @media (max-width: 1260px) { fieldset { gap: 4px; } fieldset span { padding: 0 10px; font-size: 15px; } }
+@media (max-width: 1120px) { fieldset span { padding: 0 8px; font-size: 14px; } }
 @media (min-width: 861px) {
   .name { grid-template-columns: minmax(0, 1fr) auto; }
   .name > label, .name fieldset { grid-column: 1 / -1; }
